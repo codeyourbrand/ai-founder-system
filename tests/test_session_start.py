@@ -24,16 +24,16 @@ def test_plugin_version_reads_the_real_manifest():
 def test_update_notice_uses_cached_check(tmp_path, monkeypatch):
     monkeypatch.setenv("AIFS_HOME", str(tmp_path))
     (tmp_path / "cache").mkdir()
-    (tmp_path / "cache" / "update-check.json").write_text(json.dumps({"ts": 1000, "latest": "0.2.0"}))
+    (tmp_path / "cache" / "update-check.json").write_text(json.dumps({"ts": 1000, "latest": "0.2.0"}), encoding="utf-8")
     assert "0.2.0 is available" in hook.update_notice("0.1.0", now=1001)
     assert hook.update_notice("0.2.0", now=1001) is None
 
 
 def make_company(tmp_path, dashboards=()):
-    (tmp_path / ".founder").write_text("{}")
+    (tmp_path / ".founder").write_text("{}", encoding="utf-8")
     (tmp_path / "raporty").mkdir()
     for d in dashboards:
-        (tmp_path / "raporty" / f"dashboard-{d}.html").write_text("<html></html>")
+        (tmp_path / "raporty" / f"dashboard-{d}.html").write_text("<html></html>", encoding="utf-8")
     return tmp_path
 
 

@@ -141,7 +141,7 @@ def require_gate(die):
 def write_audit(filename, pend, op, result):
     fd = os.open(os.path.join(home_dir("logs", mode=0o755), filename),
                  os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
-    with os.fdopen(fd, "a") as f:
+    with os.fdopen(fd, "a", encoding="utf-8") as f:
         f.write(json.dumps({
             "ts": datetime.now(timezone.utc).isoformat(), "requester": pend.get("requester", "unknown"),
             "method": op["method"], "path": op["path"], "body": op.get("body"),
@@ -244,7 +244,7 @@ def cmd_write(adapter, args):
         pend["intent"] = intent
     fd = os.open(os.path.join(home_dir(adapter.pending_dir), token + ".json"),
                  os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w") as f:
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(pend, f, ensure_ascii=False)
     adapter.out({"pending_write": True, "confirm_token": token, "ops": len(proposed),
                  "unchanged": unchanged,

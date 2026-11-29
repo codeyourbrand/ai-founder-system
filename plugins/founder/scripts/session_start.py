@@ -82,7 +82,7 @@ def update_notice(version, now=None):
     now = now or time.time()
     stamp = aifs_home() / "cache" / "update-check.json"
     try:
-        last = json.loads(stamp.read_text())
+        last = json.loads(stamp.read_text(encoding="utf-8"))
     except Exception:
         last = {}
     latest = last.get("latest")
@@ -92,7 +92,7 @@ def update_notice(version, now=None):
             latest = remote_version(mdir) or latest
         try:
             stamp.parent.mkdir(parents=True, exist_ok=True)
-            stamp.write_text(json.dumps({"ts": now, "latest": latest}))
+            stamp.write_text(json.dumps({"ts": now, "latest": latest}), encoding="utf-8")
         except Exception:
             pass
     if latest and parse_version(latest) > parse_version(version):

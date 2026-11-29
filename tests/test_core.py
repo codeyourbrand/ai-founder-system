@@ -41,9 +41,9 @@ def test_gate_is_open_only_with_the_ask_rule(home, monkeypatch):
 
 def test_explicit_allow_of_confirm_counts_as_bypass(home, monkeypatch):
     root = make_company(home / "firma")
-    settings = json.loads((root / ".claude" / "settings.json").read_text())
+    settings = json.loads((root / ".claude" / "settings.json").read_text(encoding="utf-8"))
     settings["permissions"]["allow"].append("Bash(aifs shoper write --confirm *)")
-    (root / ".claude" / "settings.json").write_text(json.dumps(settings))
+    (root / ".claude" / "settings.json").write_text(json.dumps(settings), encoding="utf-8")
     monkeypatch.chdir(root)
     assert core.approval_gate_armed() is False
 
@@ -61,7 +61,7 @@ def test_log_change_appends_to_historia_zmian(home, monkeypatch):
     monkeypatch.chdir(root)
     assert core.log_change("Shoper", "PUT Torebka Model A", {"stock.price": 699}, {"stock.price": 649})
     assert core.log_change("Shoper", "PUT Torebka Model B", {"stock.price": 499}, {"stock.price": 459})
-    text = (root / "historia-zmian.md").read_text()
+    text = (root / "historia-zmian.md").read_text(encoding="utf-8")
     assert text.startswith("# Historia zmian")
     assert text.count("· Shoper · OK") == 2
     assert '"stock.price": 649' in text
@@ -76,7 +76,7 @@ def test_credentials_file_is_private(home):
     core.save_credentials({"shoper": {"shop_url": "https://a.pl", "api_token": "SECRET"}})
     assert core.connector_credentials("shoper")["api_token"] == "SECRET"
     if os.name != "nt":
-        assert oct(os.stat(core.credentials_path()).st_mode & 0o777) == "0o600"
+        assert os.name == "nt" or (oct(os.stat(core.credentials_path()).st_mode & 0o777) == "0o600")
 
 
 def test_connect_prepares_fields_without_overwriting(home):

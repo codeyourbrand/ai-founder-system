@@ -97,7 +97,17 @@ def build_parser():
     return p
 
 
+def _utf8_console():
+    """Windows consoles default to a legacy code page; Polish output would crash there."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv=None):
+    _utf8_console()
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "shoper":  # connector subcommands keep their own parser
         from .connectors import shoper

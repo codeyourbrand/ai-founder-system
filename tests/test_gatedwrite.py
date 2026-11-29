@@ -86,8 +86,8 @@ def test_propose_stores_a_private_one_shot_proposal(eng, tmp_path):
     assert o["pending_write"] and o["ops"] == 1
     assert o["diff"][0]["changes"] == [{"field": "price", "old": "10.00", "new": 12}]
     f = tmp_path / ".fake-pending" / f"{o['confirm_token']}.json"
-    assert oct(f.stat().st_mode)[-3:] == "600"
-    assert json.loads(f.read_text())["requester"] == "Anna"
+    assert os.name == "nt" or (oct(f.stat().st_mode)[-3:] == "600")
+    assert json.loads(f.read_text(encoding="utf-8"))["requester"] == "Anna"
 
 
 def test_notes_ride_along_only_when_the_adapter_sets_them(eng):
@@ -111,9 +111,9 @@ def test_confirm_sends_the_body_rebuilt_from_the_diff_not_the_stored_body(eng, t
     ad = FakeAdapter()
     o = propose(eng, ad, {"price": 12})
     f = tmp_path / ".fake-pending" / f"{o['confirm_token']}.json"
-    pend = json.loads(f.read_text())
+    pend = json.loads(f.read_text(encoding="utf-8"))
     pend["ops"][0]["body"] = {"price": 999, "sneaky": 1}      # tampered stored body
-    f.write_text(json.dumps(pend))
+    f.write_text(json.dumps(pend), encoding="utf-8")
     eng.cmd_write(ad, args(confirm=o["confirm_token"]))
     assert ad.sent == [{"price": 12}]
     assert ad.outs[-1]["executed"] is True and ad.outs[-1]["summary"] == {"OK": 1}
@@ -149,9 +149,9 @@ def test_forbidden_or_colliding_fields_in_a_stored_diff_are_refused(eng, tmp_pat
     ad = FakeAdapter()
     o = propose(eng, ad, {"price": 12})
     f = tmp_path / ".fake-pending" / f"{o['confirm_token']}.json"
-    pend = json.loads(f.read_text())
+    pend = json.loads(f.read_text(encoding="utf-8"))
     pend["ops"][0]["diff"].append({"field": "forbidden", "old": None, "new": 1})
-    f.write_text(json.dumps(pend))
+    f.write_text(json.dumps(pend), encoding="utf-8")
     with pytest.raises(Died):
         eng.cmd_write(ad, args(confirm=o["confirm_token"]))
     assert ad.outs[-1]["error"] == "bad_pending"
@@ -195,11 +195,11 @@ def test_propose_stores_intent_when_given(eng, tmp_path):
     ad = FakeAdapter()
     eng.cmd_write(ad, args(body=json.dumps({"price": 12}), intent="Tworzę 6 zestawów"))
     f = tmp_path / ".fake-pending" / f"{ad.outs[-1]['confirm_token']}.json"
-    assert json.loads(f.read_text())["intent"] == "Tworzę 6 zestawów"
+    assert json.loads(f.read_text(encoding="utf-8"))["intent"] == "Tworzę 6 zestawów"
 
 
 def test_propose_without_intent_has_no_intent_key(eng, tmp_path):
     ad = FakeAdapter()
     o = propose(eng, ad, {"price": 12})
     f = tmp_path / ".fake-pending" / f"{o['confirm_token']}.json"
-    assert "intent" not in json.loads(f.read_text())
+    assert "intent" not in json.loads(f.read_text(encoding="utf-8"))

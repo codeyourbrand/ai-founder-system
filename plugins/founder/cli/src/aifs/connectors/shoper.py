@@ -83,7 +83,7 @@ def fetch_token(url, cid, sec):
     cache = {"token": tok, "exp": time.time() + expires - TOKEN_MARGIN, "shop": url}
     try:
         fd = os.open(token_path(), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w") as f:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(cache, f)
     except Exception:
         pass  # cache is an optimization, not a requirement
@@ -93,7 +93,7 @@ def fetch_token(url, cid, sec):
 def get_token(url, cid, sec, force=False):
     if not force:
         try:
-            c = json.load(open(token_path()))
+            c = json.load(open(token_path(), encoding="utf-8"))
             if c.get("shop") == url and c.get("exp", 0) > time.time():
                 return c["token"]
         except Exception:

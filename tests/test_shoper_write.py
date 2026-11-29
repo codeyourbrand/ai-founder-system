@@ -56,7 +56,7 @@ def test_match_template_maps_concrete_ids(shoper):
 
 def test_docs_resolves_refs_for_one_endpoint(shoper, tmp_path, monkeypatch):
     ref = tmp_path / "ref.json"
-    ref.write_text(json.dumps(MINI_SPEC))
+    ref.write_text(json.dumps(MINI_SPEC), encoding="utf-8")
     monkeypatch.setattr(shoper, "REF_PATH", str(ref))
     got = run_out(shoper.cmd_docs, "products/93", "PUT")
     put = got["operations"]["PUT"]
@@ -67,14 +67,14 @@ def test_docs_resolves_refs_for_one_endpoint(shoper, tmp_path, monkeypatch):
 
 def test_docs_without_path_lists_all_paths(shoper, tmp_path, monkeypatch):
     ref = tmp_path / "ref.json"
-    ref.write_text(json.dumps(MINI_SPEC))
+    ref.write_text(json.dumps(MINI_SPEC), encoding="utf-8")
     monkeypatch.setattr(shoper, "REF_PATH", str(ref))
     got = run_out(shoper.cmd_docs, None, None)
     assert got["paths"]["/webapi/rest/products/{id}"] == ["PUT"]
 
 
 def test_shipped_reference_is_stripped_and_complete(shoper):
-    spec = json.load(open(shoper.REF_PATH))
+    spec = json.load(open(shoper.REF_PATH, encoding="utf-8"))
     assert "put" in spec["paths"]["/webapi/rest/products/{id}"]
     assert "post" in spec["paths"]["/webapi/rest/specialoffers"]
     blob = json.dumps(spec)
@@ -152,7 +152,7 @@ def test_get_all_pages_and_writes_file(shoper, monkeypatch, tmp_path):
     monkeypatch.setattr(shoper, "api_get", lambda path, params=None: pages[params["page"]])
     got = run_out(shoper.cmd_get, "redirects", None, True)
     assert got["count"] == 3 and [r["id"] for r in got["sample"]] == [1, 2, 3]
-    assert json.load(open(got["file"])) == [{"id": 1}, {"id": 2}, {"id": 3}]
+    assert json.load(open(got["file"], encoding="utf-8")) == [{"id": 1}, {"id": 2}, {"id": 3}]
 
 
 def test_get_all_refuses_over_cap(shoper, monkeypatch):
@@ -237,7 +237,7 @@ def test_get_403_keeps_read_scope_wording(shoper, monkeypatch):
 def test_get_all_file_is_0600(shoper, monkeypatch):
     monkeypatch.setattr(shoper, "api_get", lambda path, params=None: {"count": "1", "pages": 1, "list": [{"id": 1}]})
     got = run_out(shoper.cmd_get, "redirects", None, True)
-    assert oct(os.stat(got["file"]).st_mode & 0o777) == "0o600"
+    assert os.name == "nt" or (oct(os.stat(got["file"]).st_mode & 0o777) == "0o600")
 
 
 # --- Task 3: write propose ---
@@ -281,8 +281,8 @@ def test_put_proposal_writes_pending_with_diff(shoper, monkeypatch, tmp_path):
     got = run_out(shoper.cmd_write, wargs(method="PUT", path="products/93",
                                           body='{"stock": {"price": 1500}, "translations": {"pl_PL": {"name": "Sandstone"}}}'))
     assert got["pending_write"] is True and len(got["confirm_token"]) == 16
-    pend = json.load(open(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json"))
-    assert oct(os.stat(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json").st_mode)[-3:] == "600"
+    pend = json.load(open(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json", encoding="utf-8"))
+    assert os.name == "nt" or (oct(os.stat(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json").st_mode)[-3:] == "600")
     op = pend["ops"][0]
     assert op["label"] == "Sandstone" and op["diff"] == [{"field": "stock.price", "old": "1484.28", "new": 1500}]
     assert pend["requester"] == "Oskar"
@@ -309,7 +309,7 @@ def test_post_proposal_lists_new_fields(shoper, monkeypatch, tmp_path):
     body = {"product_id": 93, "discount": 10, "discount_type": 3, "date_from": "2026-10-01 00:00:00",
             "date_to": "2026-10-03 23:59:59", "condition_type": 1}
     got = run_out(shoper.cmd_write, wargs(method="POST", path="specialoffers", body=json.dumps(body)))
-    pend = json.load(open(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json"))
+    pend = json.load(open(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json", encoding="utf-8"))
     assert {d["field"] for d in pend["ops"][0]["diff"]} == set(body)
 
 
@@ -318,7 +318,7 @@ def test_promo_delete_proposal_snapshots_promo(shoper, monkeypatch, tmp_path):
              "date_from": "2026-09-29 00:00:00", "date_to": "2026-10-01 23:59:59", "stocks": [181]}
     monkeypatch.setattr(shoper, "api_get", lambda path, params=None: promo)
     got = run_out(shoper.cmd_write, wargs(method="DELETE", path="specialoffers/14"))
-    op = json.load(open(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json"))["ops"][0]
+    op = json.load(open(tmp_path / ".shoper-pending" / f"{got['confirm_token']}.json", encoding="utf-8"))["ops"][0]
     assert op["before"]["discount"] == "10.00" and op["label"] == "produkt 93"
 
 
@@ -381,7 +381,7 @@ def test_confirm_executes_and_audits(shoper, monkeypatch, tmp_path):
     got = run_out(shoper.cmd_write, wargs(confirm=tok))
     assert got["summary"] == {"OK": 1} and got["results"][0]["after"] == {"stock.price": "1500.00"}
     assert calls == ["GET", "PUT", "GET"]
-    line = json.loads((tmp_path / "logs" / "shoper-writes.jsonl").read_text().splitlines()[0])
+    line = json.loads((tmp_path / "logs" / "shoper-writes.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert line["status"] == "OK" and line["before"] == {"stock.price": "1484.28"} and line["requester"] == "Oskar"
     assert not (tmp_path / ".shoper-pending" / f"{tok}.json").exists()
 
@@ -431,9 +431,9 @@ def test_confirm_revalidates_ops(shoper, monkeypatch, tmp_path):
     arm(tmp_path)
     tok = propose(shoper, monkeypatch, PRODUCT_93, {"stock": {"price": 1500}})
     p = tmp_path / ".shoper-pending" / f"{tok}.json"
-    pend = json.loads(p.read_text())
+    pend = json.loads(p.read_text(encoding="utf-8"))
     pend["ops"][0]["method"] = "DELETE"
-    p.write_text(json.dumps(pend))
+    p.write_text(json.dumps(pend), encoding="utf-8")
     monkeypatch.setattr(shoper, "shoper_request", lambda *a, **k: pytest.fail("executed a tampered op"))
     assert run_out(shoper.cmd_write, wargs(confirm=tok))["error"] == "write_not_allowed"
 
@@ -442,9 +442,9 @@ def test_token_is_one_shot_and_expires(shoper, monkeypatch, tmp_path):
     arm(tmp_path)
     tok = propose(shoper, monkeypatch, PRODUCT_93, {"stock": {"price": 1500}})
     p = tmp_path / ".shoper-pending" / f"{tok}.json"
-    pend = json.loads(p.read_text())
+    pend = json.loads(p.read_text(encoding="utf-8"))
     pend["ts"] -= 3601
-    p.write_text(json.dumps(pend))
+    p.write_text(json.dumps(pend), encoding="utf-8")
     assert run_out(shoper.cmd_write, wargs(confirm=tok))["error"] == "token_expired"
     assert run_out(shoper.cmd_write, wargs(confirm=tok))["error"] == "unknown_token"
     assert run_out(shoper.cmd_write, wargs(confirm="nothex"))["error"] == "bad_token"
@@ -575,10 +575,10 @@ def test_executed_body_is_rebuilt_from_diff(shoper, monkeypatch, tmp_path):
     arm(tmp_path)
     tok = propose(shoper, monkeypatch, PRODUCT_93, {"stock": {"price": 1500}})
     p = tmp_path / ".shoper-pending" / f"{tok}.json"
-    pend = json.loads(p.read_text())
+    pend = json.loads(p.read_text(encoding="utf-8"))
     pend["ops"][0]["body"]["stock"]["evil"] = "x"
     pend["ops"][0]["body"]["other"] = 1
-    p.write_text(json.dumps(pend))
+    p.write_text(json.dumps(pend), encoding="utf-8")
     sent = []
 
     def fake(method, path, params=None, body=None):
@@ -589,7 +589,7 @@ def test_executed_body_is_rebuilt_from_diff(shoper, monkeypatch, tmp_path):
     monkeypatch.setattr(shoper, "shoper_request", fake)
     run_out(shoper.cmd_write, wargs(confirm=tok))
     assert sent == [{"stock": {"price": 1500}}]
-    line = json.loads((tmp_path / "logs" / "shoper-writes.jsonl").read_text().splitlines()[0])
+    line = json.loads((tmp_path / "logs" / "shoper-writes.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert line["body"] == {"stock": {"price": 1500}}
 
 
@@ -597,9 +597,9 @@ def test_empty_diff_at_confirm_is_bad_pending(shoper, monkeypatch, tmp_path):
     arm(tmp_path)
     tok = propose(shoper, monkeypatch, PRODUCT_93, {"stock": {"price": 1500}})
     p = tmp_path / ".shoper-pending" / f"{tok}.json"
-    pend = json.loads(p.read_text())
+    pend = json.loads(p.read_text(encoding="utf-8"))
     pend["ops"][0]["diff"] = []
-    p.write_text(json.dumps(pend))
+    p.write_text(json.dumps(pend), encoding="utf-8")
     monkeypatch.setattr(shoper, "shoper_request", lambda *a, **k: pytest.fail("executed"))
     assert run_out(shoper.cmd_write, wargs(confirm=tok))["error"] == "bad_pending"
 
@@ -659,9 +659,9 @@ def _tamper(shoper, monkeypatch, tmp_path, mutate):
     arm(tmp_path)
     tok = propose(shoper, monkeypatch, PRODUCT_93, {"stock": {"price": 1500}})
     p = tmp_path / ".shoper-pending" / f"{tok}.json"
-    pend = json.loads(p.read_text())
+    pend = json.loads(p.read_text(encoding="utf-8"))
     mutate(pend["ops"][0])
-    p.write_text(json.dumps(pend))
+    p.write_text(json.dumps(pend), encoding="utf-8")
     monkeypatch.setattr(shoper, "shoper_request", lambda *a, **k: pytest.fail("executed"))
     return run_out(shoper.cmd_write, wargs(confirm=tok))
 

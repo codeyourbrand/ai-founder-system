@@ -27,15 +27,16 @@ class SnapshotCacheTest(unittest.TestCase):
         self.assertEqual(got["products"], [1, 2])
         self.assertIn("fetched_at", got)
         self.assertIn("fetched_at_iso", got)
-        self.assertEqual(oct(os.stat(self.path).st_mode & 0o777), oct(0o600))
+        if os.name != "nt":  # POSIX permissions only
+            self.assertEqual(oct(os.stat(self.path).st_mode & 0o777), oct(0o600))
 
     def test_stale_returns_none(self):
         c = bucketcache.SnapshotCache(self.path, ttl=3600)
         c.store({"products": []})
-        with open(self.path) as fh:
+        with open(self.path, encoding="utf-8") as fh:
             raw = json.load(fh)
         raw["fetched_at"] = time.time() - 7200
-        with open(self.path, "w") as fh:
+        with open(self.path, "w", encoding="utf-8") as fh:
             json.dump(raw, fh)
         self.assertIsNone(c.load())
 
@@ -45,7 +46,7 @@ class SnapshotCacheTest(unittest.TestCase):
         self.assertIsNone(c.load(no_cache=True))
 
     def test_corrupt_file_returns_none(self):
-        with open(self.path, "w") as fh:
+        with open(self.path, "w", encoding="utf-8") as fh:
             fh.write("{not json")
         c = bucketcache.SnapshotCache(self.path, ttl=3600)
         self.assertIsNone(c.load())
@@ -127,7 +128,7 @@ class DateBucketCacheTest(unittest.TestCase):
         self.assertEqual([ln["name"] for ln in lines], ["A", "B"])
         # empty day 2026-01-02 got a bucket file too
         empty = json.load(open(os.path.join(self.tmp.name, "order-lines",
-                                            "2026-01-02.json")))
+                                            "2026-01-02.json"), encoding="utf-8"))
         self.assertEqual(empty["lines"], [])
         self.assertEqual(stats["buckets"], 3)
         self.assertEqual(stats["fetched_days"], 3)
@@ -176,9 +177,9 @@ class DateBucketCacheTest(unittest.TestCase):
         d = os.path.join(self.tmp.name, "order-lines")
         for f in os.listdir(d):
             p = os.path.join(d, f)
-            raw = json.load(open(p))
+            raw = json.load(open(p, encoding="utf-8"))
             raw["fetched_at"] = time.time() - 7 * 3600
-            with open(p, "w") as fh:
+            with open(p, "w", encoding="utf-8") as fh:
                 json.dump(raw, fh)
         c.load_range("2026-08-10", "2026-08-23")
         # settle cutoff = 2026-08-17: days 10..16 immutable, 17..23 refetched
@@ -219,7 +220,7 @@ class DateBucketCacheTest(unittest.TestCase):
         c = _mk_cache(self.tmp.name, fetch)
         c.load_range("2026-01-01", "2026-01-01")
         p = os.path.join(self.tmp.name, "order-lines", "2026-01-01.json")
-        with open(p, "w") as fh:
+        with open(p, "w", encoding="utf-8") as fh:
             fh.write("{broken")
         lines, stats = c.load_range("2026-01-01", "2026-01-01")
         self.assertEqual([ln["name"] for ln in lines], ["A"])
@@ -240,11 +241,11 @@ class DateBucketCacheTest(unittest.TestCase):
         c = _mk_cache(self.tmp.name, fetch)
         c.load_range("2026-08-01", "2026-08-01")
         p = os.path.join(self.tmp.name, "order-lines", "2026-08-01.json")
-        with open(p) as fh:
+        with open(p, encoding="utf-8") as fh:
             raw = json.load(fh)
         raw["fetched_at_iso"] = "2026-08-01T12:00:00"  # fetched mid-day
         raw["fetched_at"] = time.time() - 7 * 3600     # stale by TTL too
-        with open(p, "w") as fh:
+        with open(p, "w", encoding="utf-8") as fh:
             json.dump(raw, fh)
         calls.clear()
         c.load_range("2026-08-01", "2026-08-01")
@@ -260,11 +261,11 @@ class DateBucketCacheTest(unittest.TestCase):
         c = _mk_cache(self.tmp.name, fetch)
         c.load_range("2026-08-01", "2026-08-01")
         p = os.path.join(self.tmp.name, "order-lines", "2026-08-01.json")
-        with open(p) as fh:
+        with open(p, encoding="utf-8") as fh:
             raw = json.load(fh)
         raw["fetched_at_iso"] = "2026-08-02T04:00:00"       # after day close
         raw["fetched_at"] = time.time() - 30 * 24 * 3600    # ancient — must not matter
-        with open(p, "w") as fh:
+        with open(p, "w", encoding="utf-8") as fh:
             json.dump(raw, fh)
         calls.clear()
         lines, stats = c.load_range("2026-08-01", "2026-08-01")
@@ -303,11 +304,11 @@ class SettleFetchMarginTest(unittest.TestCase):
 
     def _age_bucket(self, day, fetched_iso):
         p = os.path.join(self.tmp.name, "d", f"{day}.json")
-        with open(p) as fh:
+        with open(p, encoding="utf-8") as fh:
             raw = json.load(fh)
         raw["fetched_at_iso"] = fetched_iso
         raw["fetched_at"] = time.time() - 30 * 24 * 3600  # ancient by TTL
-        with open(p, "w") as fh:
+        with open(p, "w", encoding="utf-8") as fh:
             json.dump(raw, fh)
 
     def test_bucket_fetched_inside_margin_is_refetched(self):

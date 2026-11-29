@@ -1,8 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(aifs *)",
-      "WebFetch"
+      "Bash(aifs version)",
+      "Bash(aifs doctor)",
+      "Bash(aifs company *)",
+      "Bash(aifs shoper *)"
     ],
     "ask": [
       "Bash(aifs *--confirm*)"

@@ -26,7 +26,7 @@ def _write_json_0600(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
     try:
-        with os.fdopen(fd, "w") as fh:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump(obj, fh, ensure_ascii=False)
         os.chmod(tmp, 0o600)
         os.replace(tmp, path)
@@ -47,7 +47,7 @@ class SnapshotCache:
         if no_cache:
             return None
         try:
-            with open(self.path) as fh:
+            with open(self.path, encoding="utf-8") as fh:
                 c = json.load(fh)
             if time.time() - c["fetched_at"] < self.ttl:
                 return c
@@ -118,7 +118,7 @@ class DateBucketCache:
     def _load_fresh(self, day):
         """The bucket dict if present and fresh per the D3 doctrine, else None."""
         try:
-            with open(self.bucket_path(day)) as fh:
+            with open(self.bucket_path(day), encoding="utf-8") as fh:
                 b = json.load(fh)
         except Exception:
             return None  # missing/corrupt — refetch

@@ -12,8 +12,8 @@ ASK_CONFIRM = "Bash(aifs *--confirm*)"
 def make_company(root, armed=True):
     """A minimal company folder; `armed` puts every `--confirm` call behind a permission ask."""
     root.mkdir(parents=True, exist_ok=True)
-    (root / ".founder").write_text("{}")
+    (root / ".founder").write_text("{}", encoding="utf-8")
     (root / ".claude").mkdir(exist_ok=True)
-    perms = {"allow": ["Bash(aifs *)"], "ask": [ASK_CONFIRM] if armed else []}
-    (root / ".claude" / "settings.json").write_text(json.dumps({"permissions": perms}))
+    perms = {"allow": ["Bash(aifs shoper *)"], "ask": [ASK_CONFIRM] if armed else []}
+    (root / ".claude" / "settings.json").write_text(json.dumps({"permissions": perms}), encoding="utf-8")
     return root
