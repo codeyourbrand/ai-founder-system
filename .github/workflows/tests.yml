@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Tests
+        run: uv run --python 3.12 --with pytest --no-project python -m pytest -q tests
+      - name: CLI installs and runs
+        run: |
+          uv tool install --python 3.12 ./plugins/founder/cli
+          uv tool run --from ./plugins/founder/cli aifs version

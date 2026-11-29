@@ -1,0 +1,14 @@
+{
+  "name": "ai-founder-system",
+  "owner": { "name": "AI Founder System" },
+  "metadata": {
+    "description": "AI Founder System: system AI dla founderów e-commerce, instalowany w Claude."
+  },
+  "plugins": [
+    {
+      "name": "founder",
+      "source": "./plugins/founder",
+      "description": "Onboarding firmy, strategia, Cofounder AI, dashboard, konektory i use case'y w 5 filarach."
+    }
+  ]
+}

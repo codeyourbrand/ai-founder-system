@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(aifs *)",
+      "WebFetch"
+    ],
+    "ask": [
+      "Bash(aifs *--confirm*)"
+    ],
+    "deny": [
+      "Read(~/.ai-founder-system/credentials.json)",
+      "Edit(~/.ai-founder-system/credentials.json)",
+      "Bash(cat *credentials.json*)",
+      "Bash(head *credentials.json*)",
+      "Bash(tail *credentials.json*)",
+      "Bash(less *credentials.json*)",
+      "Bash(more *credentials.json*)"
+    ]
+  }
+}
