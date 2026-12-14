@@ -91,6 +91,13 @@ bestsellers in `firma/oferta.md`, with the source „sklep, <data>”.
 
 ## 8. Three priorities for this week
 
+First call `search_knowledge` (server `aif`) with the founder's goal and main blocker, and read the
+best matching document with `get_document`. Announce it („Korzystam z wiedzy: <tytuł>” or „Biorę
+playbook: <tytuł>”) and ground the priorities in it, citing its `source`. If the knowledge tools
+are missing or ask to log in, tell the founder „wpisz /mcp i zaloguj się”, and continue without
+them after they decide. If a document is `locked`, say so in one sentence with
+https://aifs.app/konto and use what is free.
+
 Based on everything above, propose exactly 3 priorities for this week: concrete, doable in a week,
 each tied to the goal or a blocker the founder named, each with a reason in one sentence. Ask
 whether they agree, then write them to `strategia/priorytety.md` and log the decision at the top of

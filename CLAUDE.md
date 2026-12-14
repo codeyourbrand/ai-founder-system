@@ -13,11 +13,11 @@ plugins/founder/
   skills/<name>/SKILL.md            /founder:<name>; instructions in English, founder-facing text in Polish
   hooks/hooks.json                  SessionStart → scripts/session_start.py
   scripts/                          hook scripts (stdlib Python, run via `uv run --no-project`)
-  playbooks/<pillar>/               Oskar's knowledge per pillar, read by use-case skills
+  .mcp.json                         knowledge server "aif" (https://aifs.app/mcp): Oskar's knowledge and playbooks
   cli/                              the `aifs` Python package (stdlib only), installed with `uv tool install`
     src/aifs/connectors/            shop and ad connectors (Shoper ported from Founder360)
     src/aifs/templates/company/     the Polish company folder created by `aifs company init`
-.claude/skills/                     maintainer-only skills (e.g. /new-playbook), never shipped to buyers
+.claude/skills/                     maintainer-only skills, never shipped to buyers
 tests/                              pytest; run on macOS, Windows and Linux in CI
 ```
 
@@ -31,6 +31,9 @@ tests/                              pytest; run on macOS, Windows and Linux in C
 - Default to aggregated numbers, not customers' personal data.
 - Updates never touch the founder's company folder.
 - Stdlib only in `aifs` and hooks: nothing to break on a founder's machine.
+- No knowledge content in this repo. Playbooks and knowledge notes live in the private knowledge
+  repo (ai-founder-knowledge) and reach Claude through the MCP server `aif`, behind the buyer's
+  login. Skills call `search_knowledge` → `get_document`, announce the document and cite `source`.
 
 ## Working here
 

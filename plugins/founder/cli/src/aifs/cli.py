@@ -6,10 +6,14 @@ import platform
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 
 from . import __version__
 from .core import (aifs_home, credentials_path, approval_gate_armed, company_root, die,
                    load_credentials, out, save_credentials)
+
+KNOWLEDGE_URL = "https://aifs.app/mcp"  # same address as plugins/founder/.mcp.json
 
 CONNECTORS = {
     "shoper": {
@@ -56,6 +60,17 @@ def _open_in_editor(path):
         pass  # the JSON output still names the file
 
 
+def _reachable(url):
+    """True when the server answers at all. Before Claude logs in it answers 401, which still means it is up."""
+    try:
+        urllib.request.urlopen(urllib.request.Request(url, method="GET"), timeout=5)
+        return True
+    except urllib.error.HTTPError:
+        return True
+    except (urllib.error.URLError, OSError):
+        return False
+
+
 def cmd_doctor(_args):
     """Health check used by /founder:help. Never prints secret values."""
     creds = load_credentials()
@@ -78,6 +93,7 @@ def cmd_doctor(_args):
          "home": aifs_home(),
          "credentials_file": {"exists": os.path.exists(credentials_path()), "mode": mode},
          "connectors": connected,
+         "knowledge_server": {"url": KNOWLEDGE_URL, "reachable": _reachable(KNOWLEDGE_URL)},
          "company_folder": company or "Nie jesteś w folderze firmy (brak pliku .founder).",
          })
 

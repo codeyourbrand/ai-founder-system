@@ -19,6 +19,15 @@ then tell the founder to restart the Claude app, and continue after the restart.
 
 Also check the plugin version in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`.
 
+Then check the connection to the knowledge server („połączenie z serwerem wiedzy”): call the
+`mcp__plugin_founder_aif__whoami` tool.
+- It returns the email and `has_access: true`: the connection works.
+- `has_access: false`: the account is paused or expired. Tell the founder in one sentence and give
+  the link https://aifs.app/konto.
+- The tool is missing or asks for authentication: tell the founder „wpisz /mcp i zaloguj się”
+  (choose `plugin:founder:aif`, then log in with the email they bought with). After logging in,
+  call `whoami` again.
+
 ## 2. Fix the common problems
 
 | Symptom in `aifs doctor` | Fix |
@@ -28,6 +37,7 @@ Also check the plugin version in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.js
 | `company_folder` says not in a company folder | Ask the founder to open the conversation in `AI Founder/<firma>` (Claude Desktop → Code → wybierz folder). If they have no folder yet: `/founder:start`. |
 | `company_folder.missing` lists files | Run `aifs company init` with the name and URL from `.founder`; it only adds missing files. |
 | `approvals_armed` false | The folder's `.claude/settings.json` lost the approval rule. Re-create it with `aifs company init` (it restores a missing file) or restore the `ask` rule `Bash(aifs *--confirm*)` after showing the founder the change. |
+| `knowledge_server.reachable` false | No internet or the server is down. Check the connection; if other sites work, it is on our side: prepare the report below. |
 | `credentials_file.mode` not `0o600` (macOS) | `chmod 600 ~/.ai-founder-system/credentials.json` |
 
 Never print, read or ask for the contents of `credentials.json`. Doctor shows only whether fields are
