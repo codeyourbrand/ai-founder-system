@@ -23,7 +23,7 @@ Then check the connection to the knowledge server („połączenie z serwerem wi
 `mcp__plugin_founder_aif__whoami` tool.
 - It returns the email and `has_access: true`: the connection works.
 - `has_access: false`: the account is paused or expired. Tell the founder in one sentence and give
-  the link https://aifs.app/konto.
+  the link https://aifs.app/account.
 - The tool is missing or asks for authentication: tell the founder „wpisz /mcp i zaloguj się”
   (choose `plugin:founder:aif`, then log in with the email they bought with). After logging in,
   call `whoami` again.
