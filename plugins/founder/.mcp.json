@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "aif": { "type": "http", "url": "https://aifs.app/mcp" }
+  }
+}

@@ -9,10 +9,13 @@ from conftest import make_company
 
 from aifs import cli, core
 
+REAL_REACHABLE = cli._reachable
+
 
 @pytest.fixture
 def home(monkeypatch, tmp_path):
     monkeypatch.setenv("AIFS_HOME", str(tmp_path / "home"))
+    monkeypatch.setattr(cli, "_reachable", lambda url: False)  # tests never touch the network
     return tmp_path
 
 
@@ -112,3 +115,30 @@ def test_shoper_without_credentials_points_to_connect(home, monkeypatch):
     got = run_json(shoper.env)
     assert got["error"] == "missing_credentials"
     assert "/founder:connect shoper" in got["hint"]
+
+
+def test_doctor_reports_knowledge_server_reachable(home, monkeypatch, capsys):
+    import urllib.error
+    from aifs import cli
+
+    def unauthorized(req, timeout):  # the server answers 401 until Claude logs in: it is up
+        raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {}, None)
+
+    monkeypatch.setattr(cli, "_reachable", REAL_REACHABLE)
+    monkeypatch.setattr(cli.urllib.request, "urlopen", unauthorized)
+    cli.main(["doctor"])
+    report = json.loads(capsys.readouterr().out)
+    assert report["knowledge_server"] == {"url": "https://aifs.app/mcp", "reachable": True}
+
+
+def test_doctor_reports_knowledge_server_unreachable(home, monkeypatch, capsys):
+    import urllib.error
+    from aifs import cli
+
+    def offline(req, timeout):
+        raise urllib.error.URLError("no network")
+
+    monkeypatch.setattr(cli, "_reachable", REAL_REACHABLE)
+    monkeypatch.setattr(cli.urllib.request, "urlopen", offline)
+    cli.main(["doctor"])
+    assert json.loads(capsys.readouterr().out)["knowledge_server"]["reachable"] is False

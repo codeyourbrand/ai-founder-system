@@ -26,6 +26,8 @@ Podajesz adres sklepu, a system buduje folder Twojej firmy: profil, ofertę, kli
 
 i podaj adres swojego sklepu.
 
+Przy pierwszym użyciu wiedzy Oskara Claude poprosi Cię o zalogowanie się do AI Founder System (tym samym mailem, którym kupiłeś). Robisz to raz. Jeśli Claude napisze, że nie ma połączenia z wiedzą, wpisz `/mcp`, wybierz `plugin:founder:aif` i zaloguj się.
+
 Szczegóły i wideo krok po kroku znajdziesz w module **0 · Start** w programie.
 
 ## Co potrafi
@@ -40,6 +42,8 @@ Szczegóły i wideo krok po kroku znajdziesz w module **0 · Start** w programie
 | `/founder:update` | Sprawdza i instaluje nową wersję systemu. |
 
 Do tego **Cofounder AI**: każda rozmowa w folderze firmy zaczyna się od kontekstu Twojej firmy, czyli celów, priorytetów i ostatnich decyzji.
+
+Gdy pytasz o ceny, reklamy, produkt, zespół czy finanse, Claude najpierw sięga do wiedzy i playbooków Oskara i mówi, z którego korzysta („Biorę playbook: …”). Wiedza jest na serwerze AI Founder System, nie w tym repozytorium, więc zawsze masz jej aktualną wersję.
 
 Nie musisz pamiętać komend. Możesz po prostu napisać, czego potrzebujesz, np. „zrób mi audyt kampanii na Meta”, a Claude sam dobierze właściwe narzędzie.
 
