@@ -1,7 +1,7 @@
 ---
 name: connect
-description: Connect a data source to AI Founder System: the shop (Shoper, Shopify), Meta Ads, Google Ads, Google Analytics 4. Use when the founder runs /founder:connect, wants to connect or re-connect a shop or ad account, or a command reports missing credentials.
-argument-hint: "[shoper | shopify | meta | google]"
+description: Connect a data source to AI Founder System: the shop (Shoper, Shopify, Base.com), Meta Ads, Google Ads, Google Analytics 4, Search Console, e-mail marketing (Klaviyo, Mailchimp, GetResponse…), work tools, or a CSV export when there is no connector. Use when the founder runs /founder:connect, wants to connect or re-connect a shop or ad account, or a command reports missing credentials.
+argument-hint: "[shoper | shopify | base | meta | google | email | csv]"
 ---
 
 # /founder:connect: connect the shop and ads
@@ -9,6 +9,27 @@ argument-hint: "[shoper | shopify | meta | google]"
 Speak Polish, step by step, one step per message, and wait for the founder to confirm each step.
 **Never ask the founder to paste a key, token or password into the chat.** Keys go into the local
 credentials file (opened in their editor) or into an OAuth login window.
+
+Order of preference for every tool: a native Claude connector (the official directory or the vendor's
+own server), then our connector (`aifs`), then Composio on the founder's own account, then a CSV export.
+The founder owns every connection; AI Founder System never sees their tokens.
+
+| Data | Tool | Path |
+|---|---|---|
+| Shop | Shoper | our connector `aifs shoper` |
+| Shop | Shopify | Claude directory |
+| Orders, Allegro | Base.com (BaseLinker) | vendor server `https://mcp.base.com/mcp` |
+| Ads | Meta Ads | vendor server `https://mcp.facebook.com/ads` |
+| Ads, analytics | Google Ads, GA4, Search Console | Composio (founder's own account) |
+| E-mail | Klaviyo, Mailchimp, MailerLite, Omnisend, Brevo | Claude directory |
+| E-mail | GetResponse, SALESmanago, SMSAPI | vendor server (add as own connector) |
+| Work | Gmail, Google Drive, Notion, Slack | Claude directory |
+| Everything else | WooCommerce, PrestaShop, IdoSell, Allegro Ads, accounting, payments | CSV into the company folder |
+
+Adding a vendor server from the terminal: `claude mcp add --web <name> <https://address>` (adds it to
+the founder's claude.ai account, so it also works in Claude Desktop). Connectors from claude.ai work in
+Claude Code only when it is logged in with the Claude subscription: if they do not show up, ask the
+founder to run `/status`.
 
 If `$ARGUMENTS` names a source, connect that one. Otherwise check `firma/profil.md` / `.founder` for
 the platform and ask which source to connect.
@@ -47,12 +68,48 @@ company folder.
 2. Back here, list the ad accounts and confirm which one belongs to the company. Save its id and name
    in `firma/profil.md` under „Kanały marketingu”.
 
-## Google Ads and Google Analytics 4
+## Base.com (BaseLinker)
 
-Connected through an aggregator with one Google login (the exact provider is being finalised). Until
-it is available in this version, tell the founder honestly, and offer the fallback: export a report
-as CSV (Google Ads: Raporty → Pobierz; GA4: Raporty → Udostępnij → Pobierz plik) into the company
-folder's `analityka/` and you will work from the file.
+1. Run `claude mcp add --web base https://mcp.base.com/mcp` and log in with the Base account.
+2. List the order sources and confirm which ones belong to the company (shop, Allegro).
+3. Any tool that changes data in Base (including `run_api_call_all`) runs only after the founder's „TAK”.
+
+## Google Ads, Google Analytics 4 and Search Console (Composio)
+
+Google's own servers need a Google Cloud project, so we connect Google through Composio, on the
+founder's own Composio account (free plan: 10 000 calls a month, enough for one shop).
+1. Explain in one sentence: Composio keeps the Google login on its side and logs calls; it sees
+   ad and traffic figures, not customer data. Ask if that is OK. If not, use the CSV path below.
+2. Install: `/plugin marketplace add ComposioHQ/composio-plugin-cc`, then
+   `/plugin install composio@composio`, then follow its `composio login`.
+3. Ask Composio for the Google Ads accounts, GA4 properties and Search Console sites; the first call
+   opens a Google consent link for the founder to approve in the browser.
+4. Save the ad account id, GA4 property and Search Console site in `firma/profil.md`.
+If Composio fails, do not loop: switch to CSV.
+
+## E-mail marketing
+
+- Klaviyo, Mailchimp, MailerLite, Omnisend, Brevo: in the Claude app **Ustawienia → Konektory →
+  Przeglądaj konektory → <narzędzie> → Połącz**.
+- GetResponse: `claude mcp add --web getresponse https://mcp.getresponse.com`. SALESmanago and SMSAPI:
+  ask the founder for the vendor's MCP address from their panel, then the same command.
+Then list the lists/segments and report the number of subscribers as proof.
+
+## Work tools
+
+Gmail, Google Drive (Sheets), Notion, Slack: Claude directory, same path as e-mail. Sending, posting
+or editing anything waits for the founder's „TAK”.
+
+## CSV (when there is no connector)
+
+Tell the founder exactly which report to export and where to save it in the company folder:
+- Google Ads: Raporty → Pobierz (CSV) → `analityka/google-ads-RRRR-MM.csv`
+- GA4: Raporty → Udostępnij → Pobierz plik (CSV) → `analityka/ga4-RRRR-MM.csv`
+- Search Console: Skuteczność → Eksportuj → `analityka/gsc-RRRR-MM.csv`
+- Shop without a connector: orders and products export → `sklep/zamowienia-RRRR-MM.csv`,
+  `sklep/produkty.csv`
+- Accounting: cost or invoice register → `finanse/koszty-RRRR-MM.csv`
+Read the file, show one real number from it as proof, and note the file in `firma/profil.md`.
 
 ## After connecting
 

@@ -1,0 +1,30 @@
+---
+name: analytics
+description: Analityka i KPI, metodami Oskara Lipińskiego: Przegląd tygodnia; Dashboard foundera; Wynik dnia; Skąd naprawdę przychodzi sprzedaż; Czy Twoje dane mówią prawdę; Kwartalny przegląd ponad ROAS; Zwroty; Prognoza przychodu na 12 miesięcy w trzech scenariuszach. Use when the founder runs /founder:analytics or asks (in Polish) for any of these.
+argument-hint: "[czego potrzebujesz]"
+---
+
+# /founder:analytics: Analityka i KPI
+
+Speak Polish. This command covers the skill category `analytics-kpi` on the AI Founder System knowledge
+server. The skills and their playbooks live on the server, not in this plugin, so the list is always current.
+
+1. Call `mcp__plugin_founder_aif__list_skills` with `category: "analytics-kpi"`.
+   If the tool is missing or asks for authentication, tell the founder „wpisz /mcp i zaloguj się”
+   (choose `plugin:founder:aif`) and stop.
+2. No task in `$ARGUMENTS` or in the message: show the ready skills as a short numbered list
+   (title, one line on what they get, „Spróbuj: „<prompt>””), then one line with how many are coming
+   soon. Ask which one to run.
+3. With a task: pick the matching skill, ready ones first. If it is `soon`, say so honestly and offer the
+   closest ready skill. If nothing in this category fits, search with
+   `mcp__plugin_founder_aif__search_knowledge` (`type: "playbook"`) or suggest `/founder:find`.
+4. Fetch the skill's playbook with `mcp__plugin_founder_aif__get_document` (`slug` = its `playbook`)
+   and follow it step by step. If the document is locked, the account has no active access: say it in
+   one sentence and give https://aifs.app/account.
+5. Before asking the founder anything, read the company folder (`firma/profil.md`, `firma/oferta.md`,
+   `firma/klienci.md`, `firma/liczby.md`, `strategia/priorytety.md`). Take data from connected sources;
+   when a source is missing, use the playbook's fallback (CSV export or questions) and mention
+   `/founder:connect`.
+6. Save the result where the playbook says, tell the founder the file path and the main conclusions.
+   Never change anything in the shop, ads or e-mail tool without the founder's explicit „TAK”.
+7. End with one line naming Oskar's source the playbook cites.
