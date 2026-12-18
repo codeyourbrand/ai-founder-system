@@ -2,10 +2,10 @@
 
 Zmiany w AI Founder System, od najnowszych. Po aktualizacji Claude sam pokaże Ci, co doszło.
 
-## 0.3.1: szybszy start
+## 0.3.2: szybszy start
 
 - `/founder:start` najpierw łączy Claude z Twoim kontem: dostajesz link, klikasz „Zezwól” i panel od razu widzi połączenie
-- Folder firmy powstaje w folderze, w którym otworzyłeś rozmowę, a nie gdzieś obok (gdy ten folder jest pusty)
+- Pierwszą rozmowę zaczynasz bez wybierania folderu. Folder firmy powstaje w `AI Founder/<nazwa firmy>` w Twoim folderze domowym, a jeśli otworzysz rozmowę w pustym folderze, to właśnie w nim
 
 ## 0.3.0: 126 skilli w 14 kategoriach
 

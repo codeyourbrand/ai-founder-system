@@ -56,9 +56,10 @@ Confirm the company name (suggest it from the site). The founder opened this cha
 they chose, so the company lives there: run
 `aifs company init --here --name "<nazwa>" --url "<url>" --platform "<platform from scan>"`
 
-Only if it refuses (`folder_is_home` or `folder_not_empty`), run the same command without `--here`:
-the folder is then created in `~/AI Founder/<nazwa>`. Tell the founder in one sentence where it is
-and why (the chat's folder was not empty), and from that point edit files there.
+If it refuses (`folder_is_scratch`: the chat was started without a folder, the usual case for a
+first chat; `folder_is_home`; or `folder_not_empty`), run the same command without `--here`: the
+folder is then created in `~/AI Founder/<nazwa>`. Tell the founder in one sentence where it is,
+and from that point edit files there.
 
 It never overwrites: if the folder exists, keep the founder's files and only fill gaps.
 

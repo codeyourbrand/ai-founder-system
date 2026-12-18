@@ -40,6 +40,8 @@ def here_folder():
     cwd = Path.cwd().resolve()
     if cwd == Path.home().resolve():
         die("folder_is_home", "To Twój folder domowy. Załóż folder firmy bez --here (powstanie w ~/AI Founder).")
+    if "scratch-workspaces" in cwd.parts:
+        die("folder_is_scratch", "Ta rozmowa nie ma własnego folderu („Start from scratch”). Załóż folder firmy bez --here (powstanie w ~/AI Founder).")
     if not (cwd / COMPANY_MARKER).exists() and any(not p.name.startswith(".") for p in cwd.iterdir()):
         die("folder_not_empty", "W tym folderze są już inne pliki. Załóż folder firmy bez --here (powstanie w ~/AI Founder).")
     return cwd

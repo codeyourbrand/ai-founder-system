@@ -73,3 +73,17 @@ def test_init_here_fills_gaps_in_an_existing_company_folder(tmp_path, monkeypatc
     monkeypatch.chdir(root)
     again, created, kept = company.init("Przykład", "https://przyklad-sklep.pl", "shoper", here=True)
     assert again == root and created == [] and "CLAUDE.md" in kept
+
+
+def test_init_here_refuses_a_claude_scratch_workspace(tmp_path, monkeypatch, capsys):
+    scratch = tmp_path / "Application Support" / "Claude" / "scratch-workspaces" / "a" / "b"
+    scratch.mkdir(parents=True)
+    monkeypatch.chdir(scratch)
+    try:
+        company.init("Przykład", "https://przyklad-sklep.pl", "shoper", here=True)
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("expected a refusal")
+    assert "folder_is_scratch" in capsys.readouterr().out
+    assert not (scratch / ".founder").exists()
