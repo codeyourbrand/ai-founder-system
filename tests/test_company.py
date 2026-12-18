@@ -31,3 +31,45 @@ def test_init_never_overwrites(tmp_path):
 
 def test_folder_name_keeps_polish_and_strips_path_characters():
     assert company.folder_name("  Sklep Żółw / Wąż: 2  ") == "Sklep Żółw Wąż 2"
+
+
+def test_init_here_uses_the_empty_current_folder(tmp_path, monkeypatch):
+    work = tmp_path / "moja-firma"
+    work.mkdir()
+    (work / ".DS_Store").write_text("", encoding="utf-8")  # hidden files do not count
+    monkeypatch.chdir(work)
+    root, created, _ = company.init("Przykład", "https://przyklad-sklep.pl", "shoper", here=True)
+    assert root == work
+    assert (work / ".founder").is_file() and "CLAUDE.md" in created
+
+
+def test_init_here_refuses_a_folder_with_other_files(tmp_path, monkeypatch, capsys):
+    (tmp_path / "notatki.txt").write_text("moje", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    try:
+        company.init("Przykład", "https://przyklad-sklep.pl", "shoper", here=True)
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("expected a refusal")
+    assert not (tmp_path / ".founder").exists()
+    assert "folder_not_empty" in capsys.readouterr().out
+
+
+def test_init_here_refuses_the_home_folder(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(company.Path, "home", classmethod(lambda cls: tmp_path))
+    monkeypatch.chdir(tmp_path)
+    try:
+        company.init("Przykład", "https://przyklad-sklep.pl", "shoper", here=True)
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("expected a refusal")
+    assert "folder_is_home" in capsys.readouterr().out
+
+
+def test_init_here_fills_gaps_in_an_existing_company_folder(tmp_path, monkeypatch):
+    root, _, _ = company.init("Przykład", "https://przyklad-sklep.pl", "shoper", tmp_path)
+    monkeypatch.chdir(root)
+    again, created, kept = company.init("Przykład", "https://przyklad-sklep.pl", "shoper", here=True)
+    assert again == root and created == [] and "CLAUDE.md" in kept

@@ -34,9 +34,23 @@ def render(text, values):
     return text
 
 
-def init(name, url, platform, parent=None):
-    target = Path(parent).expanduser() if parent else DEFAULT_PARENT
-    root = target / folder_name(name)
+def here_folder():
+    """The current folder as the company folder: only if it is empty (hidden files aside), already a
+    company folder, and not the home folder. The founder chose it when opening the chat."""
+    cwd = Path.cwd().resolve()
+    if cwd == Path.home().resolve():
+        die("folder_is_home", "To Twój folder domowy. Załóż folder firmy bez --here (powstanie w ~/AI Founder).")
+    if not (cwd / COMPANY_MARKER).exists() and any(not p.name.startswith(".") for p in cwd.iterdir()):
+        die("folder_not_empty", "W tym folderze są już inne pliki. Załóż folder firmy bez --here (powstanie w ~/AI Founder).")
+    return cwd
+
+
+def init(name, url, platform, parent=None, here=False):
+    if here:
+        root = here_folder()
+    else:
+        target = Path(parent).expanduser() if parent else DEFAULT_PARENT
+        root = target / folder_name(name)
     values = {"NAZWA_FIRMY": name.strip(), "ADRES_SKLEPU": url.strip(),
               "PLATFORMA": (platform or "nieznana").strip()}
     created, kept = [], []
@@ -74,8 +88,10 @@ def main(argv):
     pi.add_argument("--url", required=True)
     pi.add_argument("--platform", default="nieznana")
     pi.add_argument("--parent", help="katalog nadrzędny (domyślnie ~/AI Founder)")
+    pi.add_argument("--here", action="store_true",
+                    help="folder firmy w bieżącym folderze, jeśli jest pusty (zamiast ~/AI Founder/<nazwa>)")
     a = p.parse_args(argv)
-    root, created, kept = init(a.name, a.url, a.platform, a.parent)
+    root, created, kept = init(a.name, a.url, a.platform, a.parent, a.here)
     out({"company_folder": str(root), "created": created, "kept_existing": kept,
          "next": "Od teraz pracuj w tym folderze. Uzupełnij firma/*.md na podstawie analizy strony "
                  "i wywiadu. Poproś foundera, żeby kolejne rozmowy otwierał w tym folderze."})
