@@ -2,6 +2,11 @@
 
 Zmiany w AI Founder System, od najnowszych. Po aktualizacji Claude sam pokaże Ci, co doszło.
 
+## 0.3.1: szybszy start
+
+- `/founder:start` najpierw łączy Claude z Twoim kontem: dostajesz link, klikasz „Zezwól” i panel od razu widzi połączenie
+- Folder firmy powstaje w folderze, w którym otworzyłeś rozmowę, a nie gdzieś obok (gdy ten folder jest pusty)
+
 ## 0.3.0: 126 skilli w 14 kategoriach
 
 - 126 skilli opartych na metodach Oskara, pogrupowanych w kategorie: strategia, diagnoza, marka, produkty, oferta, sklep, reklamy, content, e-mail, promocje, analityka, finanse, zespół, Twój czas

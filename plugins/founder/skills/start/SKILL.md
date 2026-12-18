@@ -19,6 +19,21 @@ Run `aifs version`. If the command is not found, install it:
 `uv tool install --force --reinstall "${CLAUDE_PLUGIN_ROOT}/cli"` and run `aifs version` again.
 If `uv` itself is missing, run `/founder:help` instead of improvising.
 
+Then connect the founder's account, before anything else (the panel at aifs.app waits for it):
+call `mcp__plugin_founder_aif__whoami`.
+- It returns the email and `has_access: true`: say in one sentence „Połączono z Twoim kontem
+  AI Founder System (<email>).” and move on.
+- `has_access: false`: the account is paused or expired. Say so in one sentence with
+  https://aifs.app/account and continue; the knowledge will be limited.
+- The tool is missing and `mcp__plugin_founder_aif__authenticate` exists: call it and give the
+  founder the link it returns, with one sentence: „Kliknij ten link. W przeglądarce zaloguj się
+  mailem, którym kupiłeś dostęp, i kliknij »Zezwól«. To łączy Claude z Twoim kontem.” Wait until
+  they say it is done, then call `whoami` again.
+- Neither tool exists: tell the founder „wpisz /mcp, wybierz plugin:founder:aif i kliknij
+  Authenticate”, wait, then call `whoami` again.
+If it still does not work after two tries, tell the founder and continue with step 1; at step 8
+work without the knowledge.
+
 ## 1. The shop address
 
 If `$ARGUMENTS` contains a URL, use it. Otherwise ask: „Podaj adres swojego sklepu, np. twojsklep.pl”.
@@ -37,8 +52,13 @@ If `$ARGUMENTS` contains a URL, use it. Otherwise ask: „Podaj adres swojego sk
 
 ## 3. Create the company folder
 
-Confirm the company name (suggest it from the site), then run:
-`aifs company init --name "<nazwa>" --url "<url>" --platform "<platform from scan>"`
+Confirm the company name (suggest it from the site). The founder opened this chat in a folder
+they chose, so the company lives there: run
+`aifs company init --here --name "<nazwa>" --url "<url>" --platform "<platform from scan>"`
+
+Only if it refuses (`folder_is_home` or `folder_not_empty`), run the same command without `--here`:
+the folder is then created in `~/AI Founder/<nazwa>`. Tell the founder in one sentence where it is
+and why (the chat's folder was not empty), and from that point edit files there.
 
 It never overwrites: if the folder exists, keep the founder's files and only fill gaps.
 
@@ -94,8 +114,7 @@ bestsellers in `firma/oferta.md`, with the source „sklep, <data>”.
 First call `search_knowledge` (server `aif`) with the founder's goal and main blocker, and read the
 best matching document with `get_document`. Announce it („Korzystam z wiedzy: <tytuł>” or „Biorę
 playbook: <tytuł>”) and ground the priorities in it, citing its `source`. If the knowledge tools
-are missing or ask to log in, tell the founder „wpisz /mcp i zaloguj się”, and continue without
-them after they decide. If a document is `locked`, say so in one sentence with
+are missing, work without them (step 0 already tried to connect). If a document is `locked`, say so in one sentence with
 https://aifs.app/account and use what is free.
 
 Based on everything above, propose exactly 3 priorities for this week: concrete, doable in a week,
@@ -107,8 +126,9 @@ whether they agree, then write them to `strategia/priorytety.md` and log the dec
 
 Tell the founder, briefly:
 - where the company folder is, and that from now on they should open conversations IN that folder
-  (Claude Desktop → Code → wybierz folder „AI Founder/<nazwa>”), because there Claude knows the
-  company and asks for approval before changing anything in the shop;
+  (Claude Desktop → Code → wybierz ten folder; if it was created in `~/AI Founder/<nazwa>`, name
+  that path), because there Claude knows the company and asks for approval before changing
+  anything in the shop;
 - the next steps: `/founder:strategy` (Architekt Strategii, ~30 min) and `/founder:dashboard`;
 - that they can always type `/founder:help` when something does not work.
 
