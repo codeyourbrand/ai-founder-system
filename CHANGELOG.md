@@ -2,6 +2,12 @@
 
 Zmiany w AI Founder System, od najnowszych. Po aktualizacji Claude sam pokaże Ci, co doszło.
 
+## 0.4.0: baza wiedzy firmy tam, gdzie już pracujesz
+
+- Wiedzę o firmie możesz trzymać w Notion, na Google Drive, w prywatnym repozytorium GitHub albo w folderze na komputerze. Wybierasz to w panelu, a każdy skill najpierw czyta z tej bazy i tam zapisuje wynik
+- AI Founder System działa też w zwykłym czacie Claude i w Projektach, przez konektor: tekst do instrukcji Claude znajdziesz w panelu
+- Do każdej kategorii dostajesz gotowy przepis na Projekt w Claude: instrukcja, kontekst i konektory
+
 ## 0.3.2: szybszy start
 
 - `/founder:start` najpierw łączy Claude z Twoim kontem: dostajesz link, klikasz „Zezwól” i panel od razu widzi połączenie

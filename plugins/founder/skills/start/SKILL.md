@@ -34,6 +34,12 @@ call `mcp__plugin_founder_aif__whoami`.
 If it still does not work after two tries, tell the founder and continue with step 1; at step 8
 work without the knowledge.
 
+`whoami` also returns `knowledge_home`: where the founder keeps the company knowledge base (chosen in
+the panel). If it is `notion`, `drive` or `github`, the base lives there and not in a local folder: call
+`mcp__plugin_founder_aif__start` and follow that guide instead of steps 1–9 below (you may still run
+`aifs site scan <url>` for the homework). If it is `local` or empty, continue here: the company folder
+is the base.
+
 ## 1. The shop address
 
 If `$ARGUMENTS` contains a URL, use it. Otherwise ask: „Podaj adres swojego sklepu, np. twojsklep.pl”.
@@ -132,5 +138,8 @@ Tell the founder, briefly:
   anything in the shop;
 - the next steps: `/founder:strategy` (Architekt Strategii, ~30 min) and `/founder:dashboard`;
 - that they can always type `/founder:help` when something does not work.
+- that in Claude chat and Projects (outside Claude Code) the same system works through the AI Founder
+  System connector: the text for their Claude instructions is at https://aifs.app/onboarding/instructions
+  and the folder can be attached to a Project (Context → Link local folder).
 
 Do not repeat everything you did. End with one sentence on what you will do together next.
