@@ -1,5 +1,6 @@
 """The plugin takes knowledge from the AI Founder System server, never from files in this public repo."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +44,26 @@ def test_category_commands_fetch_playbooks_from_the_server():
         assert "mcp__plugin_founder_aif__get_document" in text, name
 
 
+def test_every_command_named_anywhere_exists():
+    files = [ROOT / "README.md", ROOT / "CHANGELOG.md", *PLUGIN.rglob("*.md"), *PLUGIN.rglob("*.py")]
+    for path in files:
+        for name in re.findall(r"/founder:([a-z-]+)", path.read_text(encoding="utf-8")):
+            assert (PLUGIN / "skills" / name / "SKILL.md").exists(), f"{path.name}: /founder:{name}"
+
+
+def test_start_explains_the_schedule_of_a_local_agent():
+    text = " ".join((PLUGIN / "skills" / "start" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "scheduled task in Cowork" in text
+    assert "only while the computer is on and the Claude desktop app is open" in text
+    assert "field Instructions" in text
+
+
+def test_update_keeps_old_reports_and_saves_new_ones_in_analityka():
+    text = " ".join((PLUGIN / "skills" / "update" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "`raporty/` stay valid" in text
+    assert "new results go to `analityka/`" in text
+
+
 def test_find_searches_the_whole_catalog():
     meta, text = _frontmatter(PLUGIN / "skills" / "find" / "SKILL.md")
     assert meta["name"] == "find"
@@ -54,3 +75,23 @@ def test_connect_covers_catalog_composio_and_csv():
     text = (PLUGIN / "skills" / "connect" / "SKILL.md").read_text(encoding="utf-8")
     for needle in ("Klaviyo", "mcp.base.com", "Composio", "Search Console", "CSV", "claude mcp add --web"):
         assert needle in text, needle
+
+
+def test_connect_never_saves_a_raw_export_in_the_company_memory():
+    text = (PLUGIN / "skills" / "connect" / "SKILL.md").read_text(encoding="utf-8")
+    assert not re.search(r"\.csv\b", text)  # no file path for an export
+    flat = " ".join(text.split())
+    assert "Raw exports never go into Pamięć firmy" in flat
+    assert "supplier names stay" in flat and "employee" in flat
+
+
+def test_connect_has_the_vendor_addresses_from_the_cards():
+    flat = " ".join((PLUGIN / "skills" / "connect" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "https://mcp.smsapi.io/" in flat
+    assert "https://mcp.manago.ai/mcp" in flat
+    assert "claude mcp add --web salesmanago" not in flat
+
+
+def test_start_falls_back_to_project_recipe():
+    flat = " ".join((PLUGIN / "skills" / "start" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "call `mcp__plugin_founder_aif__project_recipe` with the same value" in flat

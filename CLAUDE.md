@@ -29,7 +29,7 @@ tests/                              pytest; run on macOS, Windows and Linux in C
   external system goes through the gated write (`write` → preview → `write --confirm`, which the
   company folder's `.claude/settings.json` puts under `ask`) and is logged in `historia-zmian.md`.
 - Default to aggregated numbers, not customers' personal data.
-- Updates never touch the founder's company folder.
+- Updates never overwrite anything in the founder's company folder; `/founder:update` only adds what is missing.
 - Stdlib only in `aifs` and hooks: nothing to break on a founder's machine.
 - No knowledge content in this repo. Playbooks and knowledge notes live in the private knowledge
   repo (ai-founder-knowledge) and reach Claude through the MCP server `aif`, behind the buyer's

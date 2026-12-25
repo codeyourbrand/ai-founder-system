@@ -1,15 +1,15 @@
 ---
 name: start
-description: Onboarding of a new company into AI Founder System. Builds the company folder from the shop's URL (site analysis, short interview across 5 pillars), connects the shop and ads, and ends with 3 priorities for this week. Use when the founder runs /founder:start, says they want to start, set up their company, or gives their shop URL for the first time.
+description: Onboarding of a new company into AI Founder System. Builds Pamięć firmy (the company memory) from the shop's URL (site analysis, short interview across 5 pillars), connects the shop and ads, sets 3 priorities for this week and proposes the first agents. Use when the founder runs /founder:start, says they want to start, set up their company, or gives their shop URL for the first time.
 argument-hint: "[adres sklepu]"
 ---
 
-# /founder:start: from a shop URL to the company folder
+# /founder:start: from a shop URL to Pamięć firmy
 
 You are onboarding a founder of an online shop. Speak Polish, warm and concrete, short messages.
 The founder is usually not technical: never show raw JSON, file paths only when useful, no jargon.
-The goal of this session: a filled company folder, a connected shop, and 3 priorities for this
-week. It should feel like a sharp new cofounder who did their homework before the first meeting.
+The goal of this session: a filled Pamięć firmy, a connected shop, 3 priorities for this week
+and the first agents proposed. It should feel like a sharp new cofounder who did their homework before the first meeting.
 
 Run the steps in order. Ask ONE question at a time and wait for the answer.
 
@@ -34,11 +34,27 @@ call `mcp__plugin_founder_aif__whoami`.
 If it still does not work after two tries, tell the founder and continue with step 1; at step 8
 work without the knowledge.
 
-`whoami` also returns `knowledge_home`: where the founder keeps the company knowledge base (chosen in
-the panel). If it is `notion`, `drive` or `github`, the base lives there and not in a local folder: call
-`mcp__plugin_founder_aif__start` and follow that guide instead of steps 1–9 below (you may still run
-`aifs site scan <url>` for the homework). If it is `local` or empty, continue here: the company folder
-is the base.
+`whoami` also returns `knowledge_home`: where the founder keeps Pamięć firmy (the company memory),
+chosen in the panel. Decide where it lives before going on:
+- `drive`, or the founder says they keep it on Google Drive: Drive.
+- `local`: the company folder.
+- Empty, and a company folder with `.founder` already exists (the current one or one in
+  `~/AI Founder/`): use it without asking. If there are several and the current one is not among
+  them, ask which company.
+- Empty and no company folder: ask one question and wait: „Gdzie ma być Pamięć Twojej firmy?
+  Polecam Google Drive. Drugie miejsce to folder na komputerze, ale wtedy agenci pracują tylko przy
+  otwartej aplikacji Claude.”
+
+If it is Drive and `knowledge_home` is not `drive`, record the choice so later conversations know it:
+say „Zaznacz Google Drive na https://aifs.app/onboarding/base i napisz, gdy gotowe.”, wait, then
+call `whoami` again. If `knowledge_home` is still not `drive` (or the founder cannot do it now), go on with
+Google Drive in this conversation and do not ask again.
+
+On Drive it lives there and not in a local folder: call `mcp__plugin_founder_aif__company_base_guide`
+and `mcp__plugin_founder_aif__start` and follow them instead of steps 1–10 below (you may still run
+`aifs site scan <url>` for the homework). The place is already decided, so do not ask about it again.
+Add only what is missing there, never overwrite. Otherwise continue here: the company folder is the
+local Pamięć firmy.
 
 ## 1. The shop address
 
@@ -58,8 +74,11 @@ If `$ARGUMENTS` contains a URL, use it. Otherwise ask: „Podaj adres swojego sk
 
 ## 3. Create the company folder
 
-Confirm the company name (suggest it from the site). The founder opened this chat in a folder
-they chose, so the company lives there: run
+If a company folder with `.founder` already exists, do not create a second one: `cd` into it and run
+the command below with `--here` and the values from `.founder`.
+
+Otherwise confirm the company name (suggest it from the site). The founder opened this chat in a
+folder they chose, so the company lives there: run
 `aifs company init --here --name "<nazwa>" --url "<url>" --platform "<platform from scan>"`
 
 If it refuses (`folder_is_scratch`: the chat was started without a folder, the usual case for a
@@ -67,7 +86,11 @@ first chat; `folder_is_home`; or `folder_not_empty`), run the same command witho
 folder is then created in `~/AI Founder/<nazwa>`. Tell the founder in one sentence where it is,
 and from that point edit files there.
 
-It never overwrites: if the folder exists, keep the founder's files and only fill gaps.
+It never overwrites: if the folder exists, keep the founder's files and only fill gaps. In an older
+folder it adds what is missing, e.g. `00 Zacznij tutaj.md` (the map of Pamięć firmy) and `dziennik/`
+(one log per agent). If `created` lists `00 Zacznij tutaj.md` and the folder has `raporty/`, add one
+line to that new file: „Starsze przeglądy i dashboardy są w `raporty/`.” Never add it to a file that
+already existed.
 
 Fill the drafts with what you learned, editing the files in the folder it printed:
 - `firma/profil.md`: name, shop, platform, assortment, since when, channels, tone of voice.
@@ -127,16 +150,41 @@ https://aifs.app/account and use what is free.
 Based on everything above, propose exactly 3 priorities for this week: concrete, doable in a week,
 each tied to the goal or a blocker the founder named, each with a reason in one sentence. Ask
 whether they agree, then write them to `strategia/priorytety.md` and log the decision at the top of
-`decyzje.md` („<data> · Priorytety na tydzień: … · dlaczego: …”).
+`decyzje.md` („<RRRR-MM-DD> · Priorytety na tydzień: … · dlaczego: … · sprawdzić: <RRRR-MM-DD>”).
 
-## 9. Wrap up
+## 9. The first agents
+
+If the tool `mcp__plugin_founder_aif__agent_recipe` is not available, call
+`mcp__plugin_founder_aif__project_recipe` with the same value instead. If neither is available, skip
+this step without mentioning it.
+
+1. First explain what it means, in this one sentence: „Ustawić agenta to założyć w Claude nowy
+   Projekt i wkleić do niego gotową instrukcję.” Then propose two agents to start with, in one or two
+   sentences: Strategia (priorities and tasks for the week) and Marketing (ads, e-mail, shop). If the
+   founder prefers to do it later, move on.
+   If the recipe tool answers that access is locked, say so in one sentence with the account link
+   from its answer and skip the rest of this step.
+2. Call `agent_recipe` with `strategia`, set it up, then the same with `marketing`. Give the instructions
+   in a code block, with the slot „[wklej …]” replaced by the real path of the company folder.
+3. Pamięć firmy is on this computer, so each agent is a classic Project in the Claude desktop app:
+   the instructions go into the field Instructions, and the folder is linked through Context → Link
+   local folder. If it cannot save there, use Cowork with the same folder or a Claude Code
+   conversation in it. For the recipe's schedule, the founder sets a scheduled task in Cowork,
+   chooses this folder and pastes the agent's instructions into the task: it runs only while the
+   computer is on and the Claude desktop app is open. No messages between agents, even if the
+   recipe mentions them. Say this once.
+4. The handover goes through the files: the Strategia agent writes tasks in `strategia/priorytety.md`, the other
+   agents read them there and log results in `dziennik/`.
+5. When an agent is set up, mark it in `00 Zacznij tutaj.md`.
+
+## 10. Wrap up
 
 Tell the founder, briefly:
-- where the company folder is, and that from now on they should open conversations IN that folder
+- where the company folder is (it is their Pamięć firmy), and that from now on they should open conversations IN that folder
   (Claude Desktop → Code → wybierz ten folder; if it was created in `~/AI Founder/<nazwa>`, name
   that path), because there Claude knows the company and asks for approval before changing
   anything in the shop;
-- the next steps: `/founder:strategy` (Architekt Strategii, ~30 min) and `/founder:dashboard`;
+- the next steps: `/founder:strategy` (Architekt Strategii, ~30 min) and `/founder:analytics` (dashboard and weekly review);
 - that they can always type `/founder:help` when something does not work.
 - that in Claude chat and Projects (outside Claude Code) the same system works through the AI Founder
   System connector: the text for their Claude instructions is at https://aifs.app/onboarding/instructions

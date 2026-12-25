@@ -4,6 +4,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 SCRIPT = Path(__file__).resolve().parents[1] / "plugins" / "founder" / "scripts" / "session_start.py"
 spec = importlib.util.spec_from_file_location("session_start", SCRIPT)
 hook = importlib.util.module_from_spec(spec)
@@ -50,6 +52,23 @@ def test_no_nudge_with_a_fresh_dashboard(tmp_path):
 
 def test_nudge_when_no_dashboard_yet(tmp_path):
     assert hook.dashboard_nudge(make_company(tmp_path), MONDAY) is not None
+
+
+@pytest.mark.parametrize("files, nudge", [
+    (["analityka/przeglad-tygodnia-2027-01-15.md"], False),
+    (["raporty/przeglad-tygodnia-2027-01-15.md"], False),
+    (["analityka/dashboard-2027-01-15.html"], False),
+    (["analityka/przeglad-tygodnia-2027-01-15.md", "raporty/przeglad-tygodnia-2027-01-04.md"], False),
+    (["analityka/przeglad-tygodnia-2027-01-04.md", "raporty/dashboard-2027-01-15.html"], False),
+    (["analityka/przeglad-tygodnia-2027-01-04.md", "raporty/dashboard-2027-01-04.html"], True),
+    (["analityka/dashboard-foundera.md"], True),
+])
+def test_nudge_counts_the_newest_review_in_both_folders(tmp_path, files, nudge):
+    for rel in files:
+        path = tmp_path / rel
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("x", encoding="utf-8")
+    assert (hook.dashboard_nudge(tmp_path, MONDAY) is not None) is nudge
 
 
 def test_company_root_from_subfolder(tmp_path):
