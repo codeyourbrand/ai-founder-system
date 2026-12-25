@@ -91,8 +91,11 @@ If Composio fails, do not loop: switch to CSV.
 
 - Klaviyo, Mailchimp, MailerLite, Omnisend, Brevo: in the Claude app **Ustawienia → Konektory →
   Przeglądaj konektory → <narzędzie> → Połącz**.
-- GetResponse: `claude mcp add --web getresponse https://mcp.getresponse.com`. SALESmanago and SMSAPI:
-  ask the founder for the vendor's MCP address from their panel, then the same command.
+- GetResponse: `claude mcp add --web getresponse https://mcp.getresponse.com`.
+- SMSAPI: `claude mcp add --web smsapi https://mcp.smsapi.io/`, then log in with the SMSAPI account.
+- SALESmanago: only in the Claude app, **Ustawienia → Konektory → Dodaj własny konektor**, name
+  „SALESmanago”, URL `https://mcp.manago.ai/mcp`, then **Połącz** and log in with the SALESmanago
+  (now Manago AI) account.
 Then list the lists/segments and report the number of subscribers as proof.
 
 ## Work tools
@@ -102,20 +105,22 @@ or editing anything waits for the founder's „TAK”.
 
 ## CSV (when there is no connector)
 
-Raw order or customer exports never go into Pamięć firmy, neither on Google Drive nor in the company
-folder. Ask the founder to first remove the columns with customers' names, e-mails, phones and
-addresses, then attach the CSV to the chat or keep it in a working folder outside the company folder.
-Save only totals and conclusions. If you meet an old export with such data in the company folder, you
-may suggest moving it out; never tell the founder to delete it.
+Raw exports never go into Pamięć firmy, neither on Google Drive nor in the company folder. The founder
+attaches the CSV to the chat or keeps it in a working folder outside the company folder. Save only
+sums and conclusions. If you meet an old export with personal data in the company folder, you may
+suggest moving it out; never tell the founder to delete it.
 
-Tell the founder exactly which report to export. Reports without customer data go into the company
-folder:
-- Google Ads: Raporty → Pobierz (CSV) → `analityka/google-ads-RRRR-MM.csv`
-- GA4: Raporty → Udostępnij → Pobierz plik (CSV) → `analityka/ga4-RRRR-MM.csv`
-- Search Console: Skuteczność → Eksportuj → `analityka/gsc-RRRR-MM.csv`
-- Shop without a connector: products export → `marketing/produkty.csv`; orders export → the chat or
-  a working folder outside the company folder, as above
-- Accounting: cost register (purchase invoices) → `finanse/koszty-RRRR-MM.csv`
+Before they share the file, ask the founder to remove personal data:
+- orders and customers: the columns with customers' names, e-mails, phones and addresses;
+- accounting: customers' names, bank account numbers and transfer titles with personal data; replace
+  employees' names with their role. Amounts, dates, categories and supplier names stay.
+
+Tell the founder exactly which report to export:
+- Google Ads: Raporty → Pobierz (CSV)
+- GA4: Raporty → Udostępnij → Pobierz plik (CSV)
+- Search Console: Skuteczność → Eksportuj
+- Shop without a connector: products export and orders export
+- Accounting: cost register (purchase invoices)
 Read the file, show one real number from it as proof, and note the source and its date in
 `firma/profil.md`.
 

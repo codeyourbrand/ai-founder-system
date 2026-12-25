@@ -75,3 +75,23 @@ def test_connect_covers_catalog_composio_and_csv():
     text = (PLUGIN / "skills" / "connect" / "SKILL.md").read_text(encoding="utf-8")
     for needle in ("Klaviyo", "mcp.base.com", "Composio", "Search Console", "CSV", "claude mcp add --web"):
         assert needle in text, needle
+
+
+def test_connect_never_saves_a_raw_export_in_the_company_memory():
+    text = (PLUGIN / "skills" / "connect" / "SKILL.md").read_text(encoding="utf-8")
+    assert not re.search(r"\.csv\b", text)  # no file path for an export
+    flat = " ".join(text.split())
+    assert "Raw exports never go into Pamięć firmy" in flat
+    assert "supplier names stay" in flat and "employee" in flat
+
+
+def test_connect_has_the_vendor_addresses_from_the_cards():
+    flat = " ".join((PLUGIN / "skills" / "connect" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "https://mcp.smsapi.io/" in flat
+    assert "https://mcp.manago.ai/mcp" in flat
+    assert "claude mcp add --web salesmanago" not in flat
+
+
+def test_start_falls_back_to_project_recipe():
+    flat = " ".join((PLUGIN / "skills" / "start" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "call `mcp__plugin_founder_aif__project_recipe` with the same value" in flat

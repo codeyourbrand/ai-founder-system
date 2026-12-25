@@ -154,14 +154,15 @@ whether they agree, then write them to `strategia/priorytety.md` and log the dec
 
 ## 9. The first agents
 
-If the tool `mcp__plugin_founder_aif__agent_recipe` is not available, skip this step without
-mentioning it.
+If the tool `mcp__plugin_founder_aif__agent_recipe` is not available, call
+`mcp__plugin_founder_aif__project_recipe` with the same value instead. If neither is available, skip
+this step without mentioning it.
 
 1. First explain what it means, in this one sentence: „Ustawić agenta to założyć w Claude nowy
    Projekt i wkleić do niego gotową instrukcję.” Then propose two agents to start with, in one or two
    sentences: Strategia (priorities and tasks for the week) and Marketing (ads, e-mail, shop). If the
    founder prefers to do it later, move on.
-   If `agent_recipe` answers that access is locked, say so in one sentence with the account link
+   If the recipe tool answers that access is locked, say so in one sentence with the account link
    from its answer and skip the rest of this step.
 2. Call `agent_recipe` with `strategia`, set it up, then the same with `marketing`. Give the instructions
    in a code block, with the slot „[wklej …]” replaced by the real path of the company folder.
