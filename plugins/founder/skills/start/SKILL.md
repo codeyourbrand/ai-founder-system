@@ -165,10 +165,13 @@ mentioning it.
    from its answer and skip the rest of this step.
 2. Call `agent_recipe` with `strategia`, set it up, then the same with `marketing`. Give the instructions
    in a code block, with the slot „[wklej …]” replaced by the real path of the company folder.
-3. Pamięć firmy is on this computer, so each agent is a classic Project in the Claude desktop app
-   with the folder linked (Context → Link local folder). If it cannot save there, use Cowork or a
-   Claude Code conversation in that folder. Agents work only while the app is open: no cloud
-   schedule and no messages between agents, even if the recipe mentions them. Say this once.
+3. Pamięć firmy is on this computer, so each agent is a classic Project in the Claude desktop app:
+   the instructions go into the field Instructions, and the folder is linked through Context → Link
+   local folder. If it cannot save there, use Cowork with the same folder or a Claude Code
+   conversation in it. For the recipe's schedule, the founder sets a scheduled task in Cowork,
+   chooses this folder and pastes the agent's instructions into the task: it runs only while the
+   computer is on and the Claude desktop app is open. No messages between agents, even if the
+   recipe mentions them. Say this once.
 4. The handover goes through the files: the Strategia agent writes tasks in `strategia/priorytety.md`, the other
    agents read them there and log results in `dziennik/`.
 5. When an agent is set up, mark it in `00 Zacznij tutaj.md`.
@@ -180,7 +183,7 @@ Tell the founder, briefly:
   (Claude Desktop → Code → wybierz ten folder; if it was created in `~/AI Founder/<nazwa>`, name
   that path), because there Claude knows the company and asks for approval before changing
   anything in the shop;
-- the next steps: `/founder:strategy` (Architekt Strategii, ~30 min) and `/founder:dashboard`;
+- the next steps: `/founder:strategy` (Architekt Strategii, ~30 min) and `/founder:analytics` (dashboard and weekly review);
 - that they can always type `/founder:help` when something does not work.
 - that in Claude chat and Projects (outside Claude Code) the same system works through the AI Founder
   System connector: the text for their Claude instructions is at https://aifs.app/onboarding/instructions

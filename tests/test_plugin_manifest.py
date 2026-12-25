@@ -1,5 +1,6 @@
 """The plugin takes knowledge from the AI Founder System server, never from files in this public repo."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +42,26 @@ def test_category_commands_fetch_playbooks_from_the_server():
         assert 0 < len(meta["description"]) <= 1024, name
         assert "mcp__plugin_founder_aif__list_skills" in text, name
         assert "mcp__plugin_founder_aif__get_document" in text, name
+
+
+def test_every_command_named_anywhere_exists():
+    files = [ROOT / "README.md", ROOT / "CHANGELOG.md", *PLUGIN.rglob("*.md"), *PLUGIN.rglob("*.py")]
+    for path in files:
+        for name in re.findall(r"/founder:([a-z-]+)", path.read_text(encoding="utf-8")):
+            assert (PLUGIN / "skills" / name / "SKILL.md").exists(), f"{path.name}: /founder:{name}"
+
+
+def test_start_explains_the_schedule_of_a_local_agent():
+    text = " ".join((PLUGIN / "skills" / "start" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "scheduled task in Cowork" in text
+    assert "only while the computer is on and the Claude desktop app is open" in text
+    assert "field Instructions" in text
+
+
+def test_update_keeps_old_reports_and_saves_new_ones_in_analityka():
+    text = " ".join((PLUGIN / "skills" / "update" / "SKILL.md").read_text(encoding="utf-8").split())
+    assert "`raporty/` stay valid" in text
+    assert "new results go to `analityka/`" in text
 
 
 def test_find_searches_the_whole_catalog():

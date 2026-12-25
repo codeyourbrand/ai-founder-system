@@ -124,7 +124,7 @@ def dashboard_nudge(root, today=None):
     if newest and (today - newest).days < 6:
         return None
     return ("It is Monday: after answering the founder's first message, offer to refresh the weekly "
-            "dashboard (/founder:dashboard).")
+            "dashboard (/founder:analytics).")
 
 
 def main():

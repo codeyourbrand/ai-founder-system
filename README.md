@@ -36,7 +36,7 @@ Szczegóły i wideo krok po kroku znajdziesz w module **0 · Start** w programie
 |---|---|
 | `/founder:start` | Buduje Pamięć firmy na podstawie strony sklepu i krótkiego wywiadu. Podpina sklep i reklamy i proponuje pierwszych agentów: Strategia i Marketing. Ustawić agenta to założyć w Claude nowy Projekt i wkleić gotową instrukcję. |
 | `/founder:strategy` | **Architekt Strategii**: wywiad i spisana strategia sklepu z priorytetami na tydzień. |
-| `/founder:dashboard` | Dashboard foundera: sprzedaż, ruch, reklamy, produkty i marża oraz 3 rzeczy do zrobienia w tym tygodniu. |
+| `/founder:analytics` | Analityka i KPI: dashboard foundera, przegląd tygodnia, źródła sprzedaży i inne gotowe skille. |
 | `/founder:connect` | Podpięcie sklepu (Shoper, Shopify), Meta Ads, Google Ads i GA4. |
 | `/founder:help` | Coś nie działa? Diagnoza i naprawa, albo gotowy opis problemu dla społeczności. |
 | `/founder:update` | Sprawdza i instaluje nową wersję systemu. |
