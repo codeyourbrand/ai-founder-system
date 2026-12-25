@@ -45,6 +45,11 @@ chosen in the panel. Decide where it lives before going on:
   Polecam Google Drive. Drugie miejsce to folder na komputerze, ale wtedy agenci pracują tylko przy
   otwartej aplikacji Claude.”
 
+If it is Drive and `knowledge_home` is not `drive`, record the choice so later conversations know it:
+say „Zaznacz Google Drive na https://aifs.app/onboarding/base i napisz, gdy gotowe.”, wait, then
+call `whoami` again. If `knowledge_home` is still empty (or the founder cannot do it now), go on with
+Google Drive in this conversation and do not ask again.
+
 On Drive it lives there and not in a local folder: call `mcp__plugin_founder_aif__company_base_guide`
 and `mcp__plugin_founder_aif__start` and follow them instead of steps 1–10 below (you may still run
 `aifs site scan <url>` for the homework). The place is already decided, so do not ask about it again.
@@ -83,7 +88,9 @@ and from that point edit files there.
 
 It never overwrites: if the folder exists, keep the founder's files and only fill gaps. In an older
 folder it adds what is missing, e.g. `00 Zacznij tutaj.md` (the map of Pamięć firmy) and `dziennik/`
-(one log per agent).
+(one log per agent). If `created` lists `00 Zacznij tutaj.md` and the folder has `raporty/`, add one
+line to that new file: „Starsze przeglądy i dashboardy są w `raporty/`.” Never add it to a file that
+already existed.
 
 Fill the drafts with what you learned, editing the files in the folder it printed:
 - `firma/profil.md`: name, shop, platform, assortment, since when, channels, tone of voice.

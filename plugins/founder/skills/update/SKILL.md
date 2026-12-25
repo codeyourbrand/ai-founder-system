@@ -26,7 +26,9 @@ what is missing (step 5).
      `~/AI Founder/`). In each, run the add-only init of the new version, with the values from its
      `.founder`; it creates missing files and folders and never overwrites one:
      `cd "<folder>" && uv tool run --from "$HOME/.claude/plugins/marketplaces/ai-founder-system/plugins/founder/cli" aifs company init --here --name "<name>" --url "<shop_url>" --platform "<platform>"`
-     `created` in its output lists what was added.
+     `created` in its output lists what was added. If it lists `00 Zacznij tutaj.md` and the folder
+     has `raporty/`, add one line to that new file: „Starsze przeglądy i dashboardy są w `raporty/`.”
+     Never add it to a file that already existed.
    - On Google Drive: call `mcp__plugin_founder_aif__company_base_guide` and add „00 Zacznij tutaj”
      and `dziennik/` the way it says, only if missing.
    - Tell the founder in one sentence what you added; say nothing if nothing was missing.
