@@ -24,7 +24,7 @@ The founder owns every connection; AI Founder System never sees their tokens.
 | E-mail | Klaviyo, Mailchimp, MailerLite, Omnisend, Brevo | Claude directory |
 | E-mail | GetResponse, SALESmanago, SMSAPI | vendor server (add as own connector) |
 | Work | Gmail, Google Drive, Notion, Slack | Claude directory |
-| Everything else | WooCommerce, PrestaShop, IdoSell, Allegro Ads, accounting, payments | CSV into the company folder |
+| Everything else | WooCommerce, PrestaShop, IdoSell, Allegro Ads, accounting, payments | CSV export (see CSV below) |
 
 Adding a vendor server from the terminal: `claude mcp add --web <name> <https://address>` (adds it to
 the founder's claude.ai account, so it also works in Claude Desktop). Connectors from claude.ai work in
@@ -102,14 +102,22 @@ or editing anything waits for the founder's „TAK”.
 
 ## CSV (when there is no connector)
 
-Tell the founder exactly which report to export and where to save it in the company folder:
+Raw order or customer exports never go into Pamięć firmy, neither on Google Drive nor in the company
+folder. Ask the founder to first remove the columns with customers' names, e-mails, phones and
+addresses, then attach the CSV to the chat or keep it in a working folder outside the company folder.
+Save only totals and conclusions. If you meet an old export with such data in the company folder, you
+may suggest moving it out; never tell the founder to delete it.
+
+Tell the founder exactly which report to export. Reports without customer data go into the company
+folder:
 - Google Ads: Raporty → Pobierz (CSV) → `analityka/google-ads-RRRR-MM.csv`
 - GA4: Raporty → Udostępnij → Pobierz plik (CSV) → `analityka/ga4-RRRR-MM.csv`
 - Search Console: Skuteczność → Eksportuj → `analityka/gsc-RRRR-MM.csv`
-- Shop without a connector: orders and products export → `marketing/zamowienia-RRRR-MM.csv`,
-  `marketing/produkty.csv`
-- Accounting: cost or invoice register → `finanse/koszty-RRRR-MM.csv`
-Read the file, show one real number from it as proof, and note the file in `firma/profil.md`.
+- Shop without a connector: products export → `marketing/produkty.csv`; orders export → the chat or
+  a working folder outside the company folder, as above
+- Accounting: cost register (purchase invoices) → `finanse/koszty-RRRR-MM.csv`
+Read the file, show one real number from it as proof, and note the source and its date in
+`firma/profil.md`.
 
 ## After connecting
 

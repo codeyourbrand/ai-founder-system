@@ -47,7 +47,7 @@ chosen in the panel. Decide where it lives before going on:
 
 If it is Drive and `knowledge_home` is not `drive`, record the choice so later conversations know it:
 say „Zaznacz Google Drive na https://aifs.app/onboarding/base i napisz, gdy gotowe.”, wait, then
-call `whoami` again. If `knowledge_home` is still empty (or the founder cannot do it now), go on with
+call `whoami` again. If `knowledge_home` is still not `drive` (or the founder cannot do it now), go on with
 Google Drive in this conversation and do not ask again.
 
 On Drive it lives there and not in a local folder: call `mcp__plugin_founder_aif__company_base_guide`
