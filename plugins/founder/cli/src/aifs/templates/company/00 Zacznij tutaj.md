@@ -34,9 +34,9 @@ Wszystko o firmie jest tutaj. Zacznij od tego pliku, a potem czytaj tylko to, cz
 
 ## Agenci
 
-Zaznacz agenta, gdy go ustawisz.
+Ustawić agenta to założyć w Claude nowy Projekt i wkleić gotową instrukcję. Zaznacz agenta, gdy go ustawisz.
 
-- [ ] Szef
+- [ ] Strategia
 - [ ] Marketing
 - [ ] Produkt
 - [ ] Analityka

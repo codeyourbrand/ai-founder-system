@@ -157,17 +157,19 @@ whether they agree, then write them to `strategia/priorytety.md` and log the dec
 If the tool `mcp__plugin_founder_aif__agent_recipe` is not available, skip this step without
 mentioning it.
 
-1. Propose two agents to start with, in one or two sentences: Szef (priorities and tasks for the
-   week) and Marketing (ads, e-mail, shop). If the founder prefers to do it later, move on.
+1. First explain what it means, in this one sentence: „Ustawić agenta to założyć w Claude nowy
+   Projekt i wkleić do niego gotową instrukcję.” Then propose two agents to start with, in one or two
+   sentences: Strategia (priorities and tasks for the week) and Marketing (ads, e-mail, shop). If the
+   founder prefers to do it later, move on.
    If `agent_recipe` answers that access is locked, say so in one sentence with the account link
    from its answer and skip the rest of this step.
-2. Call `agent_recipe` with `szef`, set it up, then the same with `marketing`. Give the instructions
+2. Call `agent_recipe` with `strategia`, set it up, then the same with `marketing`. Give the instructions
    in a code block, with the slot „[wklej …]” replaced by the real path of the company folder.
 3. Pamięć firmy is on this computer, so each agent is a classic Project in the Claude desktop app
    with the folder linked (Context → Link local folder). If it cannot save there, use Cowork or a
    Claude Code conversation in that folder. Agents work only while the app is open: no cloud
    schedule and no messages between agents, even if the recipe mentions them. Say this once.
-4. The handover goes through the files: Szef writes tasks in `strategia/priorytety.md`, the other
+4. The handover goes through the files: the Strategia agent writes tasks in `strategia/priorytety.md`, the other
    agents read them there and log results in `dziennik/`.
 5. When an agent is set up, mark it in `00 Zacznij tutaj.md`.
 
