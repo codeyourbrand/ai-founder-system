@@ -106,8 +106,8 @@ Tell the founder exactly which report to export and where to save it in the comp
 - Google Ads: Raporty → Pobierz (CSV) → `analityka/google-ads-RRRR-MM.csv`
 - GA4: Raporty → Udostępnij → Pobierz plik (CSV) → `analityka/ga4-RRRR-MM.csv`
 - Search Console: Skuteczność → Eksportuj → `analityka/gsc-RRRR-MM.csv`
-- Shop without a connector: orders and products export → `sklep/zamowienia-RRRR-MM.csv`,
-  `sklep/produkty.csv`
+- Shop without a connector: orders and products export → `marketing/zamowienia-RRRR-MM.csv`,
+  `marketing/produkty.csv`
 - Accounting: cost or invoice register → `finanse/koszty-RRRR-MM.csv`
 Read the file, show one real number from it as proof, and note the file in `firma/profil.md`.
 

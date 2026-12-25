@@ -5,7 +5,8 @@ description: Check for and install a new version of AI Founder System, then tell
 
 # /founder:update: new version of the system
 
-Speak Polish. The founder's company folder is never touched by an update.
+Speak Polish. An update never overwrites anything in Pamięć firmy (the company memory); it only adds
+what is missing (step 5).
 
 1. Current version: read `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`.
 2. Update the marketplace and the plugin. Try in Bash:
@@ -19,6 +20,15 @@ Speak Polish. The founder's company folder is never touched by an update.
    updates ends with the subscription, that everything they have keeps working, and where to renew.
 4. Ask the founder to start a new conversation (or run `/reload-plugins`) so the new version loads.
    The session start hook reinstalls the `aifs` command automatically.
-5. Tell them what is new: read `CHANGELOG.md` from the marketplace copy
+5. Add what is missing in Pamięć firmy, also when there was nothing to update. Never change an
+   existing file.
+   - Company folder (the current one with `.founder`, else the folders in `~/AI Founder/`): create
+     `dziennik/` if missing. If `00 Zacznij tutaj.md` is missing, create it from
+     `~/.claude/plugins/marketplaces/ai-founder-system/plugins/founder/cli/src/aifs/templates/company/00 Zacznij tutaj.md`,
+     putting the company name from `.founder` in place of `{{NAZWA_FIRMY}}`.
+   - On Google Drive: call `mcp__plugin_founder_aif__company_base_guide` and add „00 Zacznij tutaj”
+     and `dziennik/` the way it says, only if missing.
+   - Tell the founder in one sentence what you added; say nothing if nothing was missing.
+6. Tell them what is new: read `CHANGELOG.md` from the marketplace copy
    (`~/.claude/plugins/marketplaces/ai-founder-system/CHANGELOG.md`) and summarise the entries newer
    than their previous version in 2–4 bullets, in terms of what they can now do.

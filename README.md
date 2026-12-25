@@ -34,7 +34,7 @@ Szczegóły i wideo krok po kroku znajdziesz w module **0 · Start** w programie
 
 | Komenda | Co robi |
 |---|---|
-| `/founder:start` | Buduje folder Twojej firmy na podstawie strony sklepu i krótkiego wywiadu. Podpina sklep i reklamy. |
+| `/founder:start` | Buduje Pamięć firmy na podstawie strony sklepu i krótkiego wywiadu. Podpina sklep i reklamy i proponuje pierwszych agentów. |
 | `/founder:strategy` | **Architekt Strategii**: wywiad i spisana strategia sklepu z priorytetami na tydzień. |
 | `/founder:dashboard` | Dashboard foundera: sprzedaż, ruch, reklamy, produkty i marża oraz 3 rzeczy do zrobienia w tym tygodniu. |
 | `/founder:connect` | Podpięcie sklepu (Shoper, Shopify), Meta Ads, Google Ads i GA4. |
@@ -47,22 +47,24 @@ Gdy pytasz o ceny, reklamy, produkt, zespół czy finanse, Claude najpierw sięg
 
 Nie musisz pamiętać komend. Możesz po prostu napisać, czego potrzebujesz, np. „zrób mi audyt kampanii na Meta”, a Claude sam dobierze właściwe narzędzie.
 
-## Twój folder firmy
+## Pamięć firmy
 
-`/founder:start` tworzy folder `AI Founder/<Twoja firma>` w Twoim katalogu domowym. To Twoje dokumenty, po polsku:
+`/founder:start` tworzy folder `AI Founder/<Twoja firma>` w Twoim katalogu domowym. To Pamięć firmy: Twoje dokumenty, po polsku. Możesz ją też trzymać na Google Drive, wtedy Claude zapisuje w tamtym folderze.
 
 ```
 AI Founder/Twoja firma/
+├── 00 Zacznij tutaj.md  mapa: co gdzie jest, zasady zapisu, agenci
 ├── CLAUDE.md            kontekst firmy, który Claude czyta na początku każdej rozmowy
 ├── firma/               profil, oferta, klienci, liczby
 ├── strategia/           strategia i priorytety
 ├── decyzje.md           log decyzji
+├── dziennik/            co zrobili agenci i gdzie są wyniki
 ├── historia-zmian.md    każda zmiana w sklepie lub reklamach, którą zatwierdziłeś
 ├── raporty/             dashboardy i przeglądy tygodnia
 └── produkt/ marketing/ zespol/ analityka/ finanse/
 ```
 
-Aktualizacje systemu **nigdy nie zmieniają** Twojego folderu firmy.
+Aktualizacje systemu **nigdy nie nadpisują** Twoich plików. `/founder:update` dodaje tylko to, czego brakuje.
 
 ## Bezpieczeństwo
 

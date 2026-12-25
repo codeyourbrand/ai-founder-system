@@ -19,7 +19,7 @@ Speak Polish.
 3. If the tool is missing or asks for authentication, tell the founder „wpisz /mcp i zaloguj się”
    (choose `plugin:founder:aif`).
 4. When the founder picks one, fetch its playbook with `mcp__plugin_founder_aif__get_document` and follow
-   it, exactly as the category commands do: read the company folder first, use connected data or the
+   it, exactly as the category commands do: read Pamięć firmy first, use connected data or the
    playbook's fallback, save the result where the playbook says, and change nothing in the shop or ads
    without an explicit „TAK”.
 5. Nothing fits: say so, and suggest the closest category command.

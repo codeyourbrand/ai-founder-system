@@ -2,6 +2,14 @@
 
 Zmiany w AI Founder System, od najnowszych. Po aktualizacji Claude sam pokaże Ci, co doszło.
 
+## 0.5.0: Pamięć firmy i Twoi pierwsi agenci
+
+- Jedno miejsce na wszystko o firmie: Pamięć firmy w folderze na komputerze albo na Google Drive. Claude najpierw ją czyta i tam zapisuje wyniki, więc nie tłumaczysz firmy od nowa
+- „00 Zacznij tutaj” pokazuje, co gdzie leży, a w `dziennik/` widać, co zrobili agenci i gdzie są wyniki
+- Na końcu `/founder:start` dostajesz propozycję pierwszych agentów: Szef pilnuje priorytetów, Marketing reklam, e-maili i sklepu
+- Masz już folder firmy? Po aktualizacji zacznij nową rozmowę i wpisz `/founder:update`: dodamy tylko to, czego brakuje, a Twoje pliki zostają bez zmian
+- Notion i GitHub nie są już miejscem na pamięć firmy. Jeśli tam ją masz, wybierz Google Drive albo folder na komputerze na aifs.app
+
 ## 0.4.0: baza wiedzy firmy tam, gdzie już pracujesz
 
 - Wiedzę o firmie możesz trzymać w Notion, na Google Drive, w prywatnym repozytorium GitHub albo w folderze na komputerze. Wybierasz to w panelu, a każdy skill najpierw czyta z tej bazy i tam zapisuje wynik
