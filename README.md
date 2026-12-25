@@ -60,8 +60,8 @@ AI Founder/Twoja firma/
 ├── decyzje.md           log decyzji
 ├── dziennik/            co zrobili agenci i gdzie są wyniki
 ├── historia-zmian.md    każda zmiana w sklepie lub reklamach, którą zatwierdziłeś
-├── raporty/             dashboardy i przeglądy tygodnia
-└── produkt/ marketing/ zespol/ analityka/ finanse/
+├── analityka/           dashboardy, raporty i przeglądy tygodnia
+└── produkt/ marketing/ zespol/ finanse/
 ```
 
 Aktualizacje systemu **nigdy nie nadpisują** Twoich plików. `/founder:update` dodaje tylko to, czego brakuje.

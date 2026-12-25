@@ -12,7 +12,7 @@ def test_init_creates_a_complete_armed_company_folder(tmp_path, monkeypatch):
                 "00 Zacznij tutaj.md",
                 ".claude/settings.json", ".founder"):
         assert (root / rel).is_file(), rel
-    for d in ("raporty", "marketing", "finanse", "dziennik"):
+    for d in ("analityka", "marketing", "finanse", "dziennik"):
         assert (root / d).is_dir()
     claude_md = (root / "CLAUDE.md").read_text(encoding="utf-8")
     assert "Przykład" in claude_md and "{{" not in claude_md

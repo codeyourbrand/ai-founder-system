@@ -8,11 +8,13 @@ Wszystko o firmie jest tutaj. Zacznij od tego pliku, a potem czytaj tylko to, cz
 |---|---|
 | `firma/` | profil, oferta, klienci, liczby |
 | `strategia/priorytety.md` | 3 priorytety na ten tydzień i cel |
+| `strategia/strategia.md` | pełna strategia |
 | `decyzje.md` | decyzje, najnowsze na górze |
+| `historia-zmian.md` | zatwierdzone zmiany w sklepie i reklamach (powstaje przy pierwszej zmianie) |
 | `dziennik/` | jeden plik na agenta: data · co zrobił · gdzie wynik |
 | `produkt/` | konkurencja, rynek, głos klienta |
 | `marketing/` | reklamy, treści, e-mail, promocje |
-| `analityka/` | raporty i przeglądy |
+| `analityka/` | dashboardy, raporty i przeglądy tygodnia |
 | `finanse/` | marża, koszty, gotówka, budżet |
 | `zespol/` | role, procesy, instrukcje krok po kroku |
 

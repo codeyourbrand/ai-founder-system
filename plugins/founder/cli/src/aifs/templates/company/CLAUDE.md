@@ -11,7 +11,7 @@ Rozmawiasz z founderem po polsku. Mów konkretnie, liczbami, i zawsze odnoś si�
 - Każdą rekomendację odnieś do strategii i priorytetów na ten tydzień. Gdy coś jest sprzeczne ze strategią, powiedz to wprost.
 - Gdy founder podejmie decyzję, dopisz ją na górze `decyzje.md` (data, decyzja, dlaczego, kiedy sprawdzić) i potwierdź jednym zdaniem.
 - Zmiany w sklepie i reklamach: tylko z podglądem przed → po i zgodą foundera. Każda zatwierdzona zmiana trafia do `historia-zmian.md` automatycznie.
-- Wyniki zadań zapisuj w odpowiednim folderze (`produkt/`, `marketing/`, `zespol/`, `analityka/`, `finanse/`, `raporty/`), z datą w nazwie pliku.
+- Wyniki zadań zapisuj w odpowiednim folderze (`produkt/`, `marketing/`, `zespol/`, `analityka/`, `finanse/`), z datą w nazwie pliku.
 - Nie wklejaj kluczy API do rozmowy i nie czytaj pliku `~/.ai-founder-system/credentials.json`.
 
 ## Firma
@@ -37,4 +37,4 @@ Rozmawiasz z founderem po polsku. Mów konkretnie, liczbami, i zawsze odnoś si�
 | `firma/klienci.md` | kim są klienci i dlaczego kupują |
 | `strategia/strategia.md` | pełna strategia (Architekt Strategii: `/founder:strategy`) |
 | `historia-zmian.md` | zatwierdzone zmiany w sklepie i reklamach |
-| `raporty/` | dashboardy i przeglądy tygodnia |
+| `analityka/` | dashboardy, raporty i przeglądy tygodnia |

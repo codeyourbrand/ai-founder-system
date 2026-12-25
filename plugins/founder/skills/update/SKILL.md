@@ -22,10 +22,11 @@ what is missing (step 5).
    The session start hook reinstalls the `aifs` command automatically.
 5. Add what is missing in Pamięć firmy, also when there was nothing to update. Never change an
    existing file.
-   - Company folder (the current one with `.founder`, else the folders in `~/AI Founder/`): create
-     `dziennik/` if missing. If `00 Zacznij tutaj.md` is missing, create it from
-     `~/.claude/plugins/marketplaces/ai-founder-system/plugins/founder/cli/src/aifs/templates/company/00 Zacznij tutaj.md`,
-     putting the company name from `.founder` in place of `{{NAZWA_FIRMY}}`.
+   - Company folders: only folders that contain `.founder` (the current one, else those in
+     `~/AI Founder/`). In each, run the add-only init of the new version, with the values from its
+     `.founder`; it creates missing files and folders and never overwrites one:
+     `cd "<folder>" && uv tool run --from "$HOME/.claude/plugins/marketplaces/ai-founder-system/plugins/founder/cli" aifs company init --here --name "<name>" --url "<shop_url>" --platform "<platform>"`
+     `created` in its output lists what was added.
    - On Google Drive: call `mcp__plugin_founder_aif__company_base_guide` and add „00 Zacznij tutaj”
      and `dziennik/` the way it says, only if missing.
    - Tell the founder in one sentence what you added; say nothing if nothing was missing.

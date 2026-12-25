@@ -35,11 +35,21 @@ If it still does not work after two tries, tell the founder and continue with st
 work without the knowledge.
 
 `whoami` also returns `knowledge_home`: where the founder keeps Pamięć firmy (the company memory),
-chosen in the panel. If it is `drive`, or the founder says they keep it on Google Drive, it lives there
-and not in a local folder: call `mcp__plugin_founder_aif__company_base_guide` and
-`mcp__plugin_founder_aif__start` and follow them instead of steps 1–10 below (you may still run
-`aifs site scan <url>` for the homework). Add only what is missing there, never overwrite. Otherwise
-continue here: the company folder is the local Pamięć firmy.
+chosen in the panel. Decide where it lives before going on:
+- `drive`, or the founder says they keep it on Google Drive: Drive.
+- `local`: the company folder.
+- Empty, and a company folder with `.founder` already exists (the current one or one in
+  `~/AI Founder/`): use it without asking. If there are several and the current one is not among
+  them, ask which company.
+- Empty and no company folder: ask one question and wait: „Gdzie ma być Pamięć Twojej firmy?
+  Polecam Google Drive. Drugie miejsce to folder na komputerze, ale wtedy agenci pracują tylko przy
+  otwartej aplikacji Claude.”
+
+On Drive it lives there and not in a local folder: call `mcp__plugin_founder_aif__company_base_guide`
+and `mcp__plugin_founder_aif__start` and follow them instead of steps 1–10 below (you may still run
+`aifs site scan <url>` for the homework). The place is already decided, so do not ask about it again.
+Add only what is missing there, never overwrite. Otherwise continue here: the company folder is the
+local Pamięć firmy.
 
 ## 1. The shop address
 
@@ -59,8 +69,11 @@ If `$ARGUMENTS` contains a URL, use it. Otherwise ask: „Podaj adres swojego sk
 
 ## 3. Create the company folder
 
-Confirm the company name (suggest it from the site). The founder opened this chat in a folder
-they chose, so the company lives there: run
+If a company folder with `.founder` already exists, do not create a second one: `cd` into it and run
+the command below with `--here` and the values from `.founder`.
+
+Otherwise confirm the company name (suggest it from the site). The founder opened this chat in a
+folder they chose, so the company lives there: run
 `aifs company init --here --name "<nazwa>" --url "<url>" --platform "<platform from scan>"`
 
 If it refuses (`folder_is_scratch`: the chat was started without a folder, the usual case for a
@@ -139,6 +152,8 @@ mentioning it.
 
 1. Propose two agents to start with, in one or two sentences: Szef (priorities and tasks for the
    week) and Marketing (ads, e-mail, shop). If the founder prefers to do it later, move on.
+   If `agent_recipe` answers that access is locked, say so in one sentence with the account link
+   from its answer and skip the rest of this step.
 2. Call `agent_recipe` with `szef`, set it up, then the same with `marketing`. Give the instructions
    in a code block, with the slot „[wklej …]” replaced by the real path of the company folder.
 3. Pamięć firmy is on this computer, so each agent is a classic Project in the Claude desktop app

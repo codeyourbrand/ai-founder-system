@@ -8,7 +8,8 @@ Zmiany w AI Founder System, od najnowszych. Po aktualizacji Claude sam pokaże C
 - „00 Zacznij tutaj” pokazuje, co gdzie leży, a w `dziennik/` widać, co zrobili agenci i gdzie są wyniki
 - Na końcu `/founder:start` dostajesz propozycję pierwszych agentów: Szef pilnuje priorytetów, Marketing reklam, e-maili i sklepu
 - Masz już folder firmy? Po aktualizacji zacznij nową rozmowę i wpisz `/founder:update`: dodamy tylko to, czego brakuje, a Twoje pliki zostają bez zmian
-- Notion i GitHub nie są już miejscem na pamięć firmy. Jeśli tam ją masz, wybierz Google Drive albo folder na komputerze na aifs.app
+- Nowe dashboardy i przeglądy tygodnia trafiają do `analityka/`. Starsze pliki w `raporty/` zostają tam, gdzie są
+- Notion i GitHub nie są już miejscem na pamięć firmy. Jeśli tam ją masz, wybierz na aifs.app Google Drive albo folder na komputerze i skopiuj tam treść. Gdy folderu jeszcze nie ma, założy go `/founder:start`
 
 ## 0.4.0: baza wiedzy firmy tam, gdzie już pracujesz
 

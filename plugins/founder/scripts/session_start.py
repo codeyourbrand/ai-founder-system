@@ -110,13 +110,14 @@ def company_root(start):
 
 
 def dashboard_nudge(root, today=None):
-    """Mondays: suggest refreshing the dashboard when the newest one is 6+ days old (or missing)."""
+    """Mondays: suggest refreshing the dashboard when the newest dashboard or weekly review is 6+ days
+    old (or missing). Older company folders keep them in raporty/, newer ones in analityka/."""
     today = today or date.today()
     if today.weekday() != 0:
         return None
     newest = None
-    for f in (root / "raporty").glob("dashboard-*.html"):
-        m = re.search(r"(\d{4}-\d{2}-\d{2})", f.name)
+    for f in (f for folder in ("analityka", "raporty") for f in (root / folder).glob("*-*")):
+        m = re.match(r"(?:dashboard|przeglad-tygodnia)-(\d{4}-\d{2}-\d{2})", f.name)
         if m:
             d = datetime.strptime(m.group(1), "%Y-%m-%d").date()
             newest = max(newest, d) if newest else d
